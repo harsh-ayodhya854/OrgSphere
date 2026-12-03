@@ -1,0 +1,129 @@
+# Implementation Phase Roadmap
+
+Phase 1 is planning only. Phase 1.1 reconciles the documentation and evaluates
+technical decisions. Neither phase authorizes later implementation.
+
+## Phase 1.1 - Architecture reconciliation
+
+- Objective: reconcile Phase 0/Phase 1 evidence and produce an owner-review baseline.
+- Status: Documentation execution completed - Owner review pending
+- Scope: inventory, stale-reference correction, session marker decision, technical register and completion report.
+- Out of scope: implementation, database operations, package changes and backup creation.
+- Approval gate: owner review of documentation.
+
+## Phase 1.2 - Final architecture clarification
+
+- Objective: clarify privilege separation, marker ownership, recovery and Developer uniqueness.
+- Status: documentation execution completed; owner review pending
+- Scope: least privilege, backup/recovery, Developer account architecture and documentation alignment.
+- Out of scope: implementation, database operations, package changes and backup creation.
+- Approval gate: owner review and architecture acceptance.
+
+## Phase 1.3 - Final security and schema clarification
+
+- Objective: separate provisioning credentials, refine tenant runtime isolation, Developer singleton enforcement and DELETE minimization.
+- Status: documentation execution completed; owner review pending
+- Scope: security/schema clarification and consolidated technical decisions.
+- Out of scope: implementation, database operations, package changes and backup creation.
+- Approval gate: owner review and architecture acceptance.
+
+## Phase 1.3.1 - Final architecture documentation correction
+
+- Objective: reconcile the five Phase 1.3 review findings.
+- Status: Documentation correction completed - Owner review pending
+- Scope: runtime DELETE policy, provisioning credential separation, Tenant runtime credential priority, Developer identity ER relationship and Phase 1.1 status wording.
+- Out of scope: implementation, database operations, package changes and backup creation.
+- Approval gate: owner review and architecture acceptance.
+
+## Phase 2 - Central Platform Database Foundation
+
+- Objective: Design and implement central platform persistence.
+- Prerequisites: Phase 1 review, architecture and account proposal approval,
+  and explicit owner authorization.
+- Scope: Central migrations, registry, bootstrap state.
+- Out of scope: Tenant provisioning and application authentication.
+- Database: Central only.
+- Security: Separate migration/runtime credentials.
+- Tests: Schema, uniqueness, lifecycle and audit tests.
+- Rollback: Forward migrations or approved snapshot restore.
+- Approval gate: Explicit owner approval.
+
+## Phase 3 - Platform Identity, Authentication, MFA and Authorization
+
+- Objective: Central login and platform authorization.
+- Prerequisites: Central DB and owner-approved Developer passkey policy.
+- Scope: Central users, Developer WebAuthn passkeys, super-admin guards and capability checks.
+- Out of scope: Tenant login and provisioning.
+- Database: Central.
+- Tests: Passkey registration/assertion, primary/backup lifecycle, hashed single-use recovery, wrong origin/Relying Party ID, replay, re-verification, role/capability and session invalidation.
+- Approval gate: Security review and explicit implementation authorization.
+
+## Phase 4 - Organization Provisioning and Tenant Database Management
+
+- Objective: Automatic tenant provisioning and lifecycle.
+- Prerequisites: Backup, credentials, migration and rollback design approved.
+- Scope: Organization creation, provisioning, tenant registry, retry and suspension.
+- Out of scope: Tenant business modules.
+- Database: Central and created tenant databases.
+- Tests: Idempotency, concurrency, partial failure and retry.
+- Approval gate: Database and privilege approval.
+
+## Phase 5 - Tenant Authentication and Custom RBAC
+
+- Objective: Tenant Admin/Employee authentication and deny-wins authorization.
+- Prerequisites: Tenant provisioning and RBAC decision.
+- Scope: Tenant guard, custom roles, permissions and suspension.
+- Out of scope: Developer Console.
+- Database: Tenant.
+- Tests: Cross-tenant isolation, guard, cache and deny precedence.
+- Approval gate: Authorization design review.
+
+## Phase 6 - Developer Console and Navigation
+
+- Objective: Central Developer Console and tenant/branch switching.
+- Prerequisites: Central identity and tenant context.
+- Scope: Monitoring, organization directory and audited tenant navigation.
+- Out of scope: Employee troubleshooting without audit.
+- Database: Central plus read-only tenant aggregate access.
+- Tests: Capability enforcement, cross-tenant audit and sensitive access.
+- Approval gate: Developer role/capability review.
+
+## Phase 7 - Organization, Branch and Employee Management
+
+- Objective: Tenant organization structure and employees.
+- Prerequisites: Tenant identity and RBAC.
+- Scope: Branches, departments, designations and employee records.
+- Out of scope: Attendance execution.
+- Database: Tenant.
+- Tests: Scope, ownership and data isolation.
+
+## Phase 8 - Session Management
+
+- Objective: Draft-to-closed session lifecycle.
+- Prerequisites: Employee and organization foundations.
+- Scope: Sessions, assignments and activation locking.
+- Out of scope: Punch or leave implementation.
+- Database: Tenant.
+- Tests: Inclusive overlap, concurrency, activation marker and read-only closure.
+
+## Phase 9 - Attendance, Punches, Leave and Holidays
+
+- Objective: Core first business module.
+- Prerequisites: Tenant users and session lifecycle.
+- Scope: Attendance, punches, leave and holidays.
+- Database: Tenant.
+- Tests: Session state, timezone, history corrections and leave rules.
+
+## Phase 10 - Reports, Notifications and Additional Modules
+
+- Objective: Reporting and future module expansion.
+- Scope: Exports, notifications and modular activation.
+- Database: Reporting fan-out plus tenant databases.
+- Tests: Cross-tenant report isolation and module boundaries.
+
+## Phase 11 - Security, Performance and Deployment
+
+- Objective: Production readiness.
+- Scope: Threat validation, load testing, observability, backup rehearsal and deployment.
+- Tests: Penetration/security review, failover, restore and audit.
+- Approval gate: Production owner approval.

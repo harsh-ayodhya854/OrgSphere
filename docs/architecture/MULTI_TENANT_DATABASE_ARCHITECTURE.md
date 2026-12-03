@@ -1,5 +1,9 @@
 # Multi-Tenant Database Architecture
 
+This Central/Tenant database and context architecture is owner-approved as of
+2026-12-03. No schema, connection, credential or provisioning implementation is
+authorized by this approval.
+
 ## Finalized Database Model
 
 OrgSphere uses:
@@ -69,7 +73,8 @@ The server must validate every selected tenant against central policy and the au
 - Remove connections that are no longer needed.
 - Never reuse a tenant connection after an organization switch or logout.
 
-The exact connection manager remains subject to implementation review.
+The exact connection manager remains an implementation choice subject to
+security review.
 
 ## Migration Architecture
 
@@ -83,7 +88,7 @@ The exact connection manager remains subject to implementation review.
 
 ## First Session Marker Ownership
 
-The recommended ownership decision is that the tenant database owns
+The owner-approved ownership decision is that the tenant database owns
 `organizations.first_session_activated_at`. It is stored in the tenant
 `organizations` table and updated atomically with session activation.
 

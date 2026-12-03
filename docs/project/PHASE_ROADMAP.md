@@ -12,41 +12,47 @@ See [`PHASE_0_COMPLETION_REPORT.md`](./PHASE_0_COMPLETION_REPORT.md).
 
 ## Phase 1 - Initial architecture planning
 
-**Status: PLANNING COMPLETED WITH OPEN DECISIONS**
+**Status: PLANNING COMPLETED; OWNER-APPROVED ARCHITECTURE BASELINE RECORDED**
 
 The initial architecture and technical foundation documents were created.
-Implementation remains unauthorized, and mandatory technical decisions require
-owner review.
+The decisions formerly recorded as open are reconciled in the owner-approved
+baseline dated 2026-12-03. The original completion report remains a historical
+record of the status at the time it was written. Implementation remains
+unauthorized.
 
 See [`../architecture/PHASE_1_ARCHITECTURE_COMPLETION_REPORT.md`](../architecture/PHASE_1_ARCHITECTURE_COMPLETION_REPORT.md).
 
 ## Phase 1.1 - Architecture reconciliation and technical decision planning
 
-**Status: DOCUMENTATION EXECUTION COMPLETED - OWNER REVIEW PENDING**
+**STATUS: DOCUMENTATION EXECUTION COMPLETED; ARCHITECTURE BASELINE APPROVED**
 
 Phase 1.1 reconciles Phase 0 and Phase 1 documentation, evaluates unresolved
 technical decisions and produces an owner-review baseline. It is documentation
-only.
+only. The baseline was subsequently owner-approved on 2026-12-03; the Phase 1.1
+completion report preserves its historical status.
 
 ## Phase 1.2 - Final architecture clarification and documentation alignment
 
-**Status: DOCUMENTATION EXECUTION COMPLETED - OWNER REVIEW PENDING**
+**STATUS: DOCUMENTATION EXECUTION COMPLETED; ARCHITECTURE BASELINE APPROVED**
 
 Phase 1.2 reconciles database privilege responsibilities, the first-session
 marker, backup/recovery and Developer account uniqueness.
 
-This status means documentation execution is complete. It does not mean the
-architecture is approved or implementation is authorized.
+The architecture baseline was subsequently owner-approved on 2026-12-03. This
+does not authorize implementation; the completion report preserves the status
+at the time it was written.
 
 ## Mandatory implementation gate
 
 - Git-based version control: **OFFICIAL AND MANDATORY WORKFLOW**; see
   [`../development/GIT_WORKFLOW.md`](../development/GIT_WORKFLOW.md)
 - Separate local OrgSphere source-code backup workflow: **DISCONTINUED**
-- Owner architecture review: **PENDING**
-- Mandatory technical decisions: **OPEN OR AWAITING OWNER APPROVAL**
-- Central vs Tenant authentication guard/session separation: **PENDING OWNER
-  DECISION**
+- Owner-approved architecture baseline: **RECORDED 2026-12-03**; see
+  [`../architecture/TECHNICAL_DECISION_REGISTER.md`](../architecture/TECHNICAL_DECISION_REGISTER.md)
+- Architecture decisions: **APPROVED AT ARCHITECTURE LEVEL; IMPLEMENTATION AND
+  OPERATIONAL ACTIONS REMAIN GATED**
+- Central vs Tenant authentication, guard, provider, route, middleware, session
+  and token boundaries: **OWNER-APPROVED ARCHITECTURE**
 - MySQL users and privileges: **DEFERRED pending a separately approved
   least-privilege plan**
 - Developer WebAuthn Passkey policy: **OWNER APPROVED**
@@ -54,7 +60,7 @@ architecture is approved or implementation is authorized.
 
 ## Phase 1.3 - Final security and schema clarification
 
-**Status: DOCUMENTATION EXECUTION COMPLETED - OWNER REVIEW PENDING**
+**STATUS: DOCUMENTATION EXECUTION COMPLETED; ARCHITECTURE BASELINE APPROVED**
 
 This phase clarified provisioning/registry credential separation, per-Tenant
 runtime credentials, Developer singleton enforcement and runtime DELETE
@@ -62,7 +68,7 @@ privilege minimization. It did not authorize implementation.
 
 ## Phase 1.3.1 - Final architecture documentation correction
 
-**Status: DOCUMENTATION CORRECTION COMPLETED - OWNER REVIEW PENDING**
+**STATUS: DOCUMENTATION CORRECTION COMPLETED; ARCHITECTURE BASELINE APPROVED**
 
 This targeted pass corrected runtime DELETE wording, provisioning credential
 separation, per-Tenant runtime credential priority, the Developer ER relationship,
@@ -70,7 +76,7 @@ and Phase 1.1 roadmap wording.
 
 ## Phase 2 and later implementation
 
-Phase 2 and all later implementation phases are future work. They begin only
-after architecture acceptance, resolution or explicit acceptance of open
-decisions, and explicit owner authorization. Database and production disaster
-recovery requirements remain separate from this source-code workflow.
+Phase 2 and all later implementation phases are future work. The architecture
+baseline is approved, but implementation begins only with explicit owner
+authorization. Database and production disaster-recovery operations remain
+subject to their separate operational approvals and validation.

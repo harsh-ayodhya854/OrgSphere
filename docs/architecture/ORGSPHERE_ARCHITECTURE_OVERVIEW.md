@@ -1,5 +1,9 @@
 # OrgSphere Architecture Overview
 
+The architecture baseline described here was owner-approved on 2026-12-03.
+Implementation, database, credential and infrastructure actions remain
+separately gated.
+
 ## Architectural Style
 
 OrgSphere uses a modular monolith for the initial release. It has a central Laravel application with explicit platform and tenant module boundaries. It does not introduce microservices.

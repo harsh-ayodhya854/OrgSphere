@@ -2,18 +2,20 @@
 
 Status values:
 
+- **OWNER APPROVED - ARCHITECTURE BASELINE**
 - **Accepted - Previously Finalized**
-- **Recommended - Pending Owner Approval**
-- **Owner Decision Required**
+- **IMPLEMENTATION OR OPERATIONAL APPROVAL REQUIRED**
 - **Deferred**
 - **Not Applicable**
 
-No recommendation in this register is owner-approved.
+The owner-approved architecture baseline was recorded on 2026-12-03.
+Architecture approval does not authorize implementation, database changes,
+credential generation, infrastructure configuration or production rollout.
 
 ## TDR-001 - Authorization and Spatie Permission
 
 - **Topic:** Central and tenant authorization, custom RBAC and package suitability.
-- **Current status:** Recommended - Pending Owner Approval
+- **Current status:** OWNER APPROVED - ARCHITECTURE BASELINE
 - **Context:** Spatie Permission is not installed in the current Composer dependencies. OrgSphere requires separate central and tenant authorization, tenant-specific custom roles, permanent roles and cross-database isolation.
 - **Available options:**
   1. Adopt Spatie Permission separately for central and tenant domains after isolation verification.
@@ -24,17 +26,17 @@ No recommendation in this register is owner-approved.
 - **Security implications:** A tenant permission or role must not authorize a user in another tenant. Central and tenant permission caches, guards and models must be isolated. Tenant revocation must invalidate tenant access.
 - **Performance implications:** Cache namespaces and registrar state can affect authorization latency. Global package configuration can reduce safety more than it saves.
 - **Operational implications:** Separate domain migrations and cache versions are operationally complex but auditable.
-- **Recommended option:** Do not adopt Spatie during Phase 1. Future implementation should use explicit central and tenant authorization services. Reconsider Spatie only after package isolation tests prove separate guards, caches, morph relations and queue behavior.
-- **Reason:** Package isolation cannot be proven from package declarations alone and package-supported connection switching is not sufficient evidence.
+- **Owner-approved architecture baseline:** Use Spatie Laravel Permission for organization-level custom roles and permissions, isolated within each tenant database. Keep central platform Super Admin authorization in a separate central authorization layer. Tenant roles and permissions never grant platform privileges. Do not switch a global package registrar between Central and Tenant databases at request time.
+- **Reason:** Tenant-local permission storage preserves tenant isolation while keeping platform capabilities within the Central authorization boundary.
 - **Implementation impact:** Central capability checks and tenant role/permission checks have separate services, tables and caches.
 - **Required tests:** Cross-tenant role use, guard separation, cache contamination, PermissionRegistrar state, morph relations, worker reuse, revocation and tenant suspension.
-- **Approval requirement:** Owner approval for package adoption or first-party authorization service.
+- **Approval requirement:** The architecture choice is owner-approved. Package installation, version selection, implementation and isolation testing require separate implementation authorization.
 - **Dependencies:** Guard/session boundaries, cache strategy, tenant connection lifecycle.
 
 ## TDR-002 - Central and Tenant Authentication
 
 - **Topic:** Central platform authentication, tenant authentication, sessions and API tokens.
-- **Current status:** Recommended - Pending Owner Approval
+- **Current status:** OWNER APPROVED - ARCHITECTURE BASELINE
 - **Context:** Platform Super Admin/Developer identities are central. Tenant Admin/Employee identities are tenant-local. The Developer uses one central session across organizations.
 - **Available options:**
   1. Separate central and tenant guards/sessions with tenant-bound Sanctum tokens.
@@ -45,12 +47,15 @@ No recommendation in this register is owner-approved.
 - **Security implications:** Tenant tokens must never switch tenant contexts. Central Super Admin access must not create tenant membership. Selected tenant context must be server validated.
 - **Performance implications:** Guard and context validation add request overhead. Cache validation must remain tenant-scoped.
 - **Operational implications:** Multiple session stores and revocation rules increase operational complexity.
-- **Recommended option:** Separate central and tenant guards and sessions. Tenant tokens are permanently tenant-bound. Central Developer switching is represented as server-validated selected tenant context, not a tenant login.
-- **Reason:** It matches the finalized identity and tenant isolation requirements.
-- **Implementation impact:** Separate auth routes, middleware, logout/revocation and token tables or policies.
+- **Owner-approved architecture baseline:** Use separate `central` and `tenant` guards and providers. The central provider authenticates platform identities against the Central DB; the tenant provider authenticates tenant identities only after a trusted tenant resolver validates the organization and active tenant database. Central route groups use central authentication and platform capability checks only. Tenant route groups resolve and validate tenant context, require an active organization, then apply tenant authentication, permissions and resource/branch policies. Central and tenant sessions use separate host-only cookies (`orgsphere_central_session` and `orgsphere_tenant_session`) and isolated session context. Logout and invalidation affect only their own boundary. Never allow one domain's session to authenticate the other.
+- **API token baseline:** Keep Central and Tenant API authentication separate. Tenant tokens are permanently bound to one tenant; each request verifies token ownership, tenant identity and active status server-side. Do not trust a client-supplied tenant ID alone. Define expiry, rotation, revocation and audit before enabling tokens; if no approved expiry policy is configured, token issuance remains disabled.
+- **Token implementation boundary:** No API token package, including Sanctum, is selected by this architecture baseline. Package selection and token implementation require separate authorization and security review.
+- **Reason:** Independent authentication, session and token boundaries prevent identity or tenant context from crossing security domains.
+- **Implementation impact:** Separate guard/provider configuration, central and tenant route groups, tenant-resolution and active-status middleware, boundary-specific logout/revocation, and token policies.
 - **Required tests:** Central/tenant login separation, cross-domain token use, logout, suspension, tenant switching and context clearing.
-- **Approval requirement:** Owner approval before implementation.
-- **Dependencies:** MFA, Sanctum, domain verification, cache and session storage.
+- **Approval requirement:** The architecture baseline is owner-approved. Guard/provider names and middleware responsibilities above define boundaries, not existing PHP components or routes. Implementation and security testing remain unauthorized pending a separate phase approval.
+- **Dependencies:** MFA, future API-token framework selection, domain
+  verification, cache and session storage.
 
 ## TDR-003 - MFA
 
@@ -68,7 +73,7 @@ No recommendation in this register is owner-approved.
 ## TDR-004 - Tenant Credential and Secret Management
 
 - **Topic:** Encryption and retrieval of tenant database credentials and application secrets.
-- **Current status:** Recommended - Pending Owner Approval
+- **Current status:** OWNER APPROVED - ARCHITECTURE BASELINE
 - **Context:** Tenant credentials must be encrypted at rest with keys separate from encrypted data.
 - **Available options:**
   1. Application envelope encryption with a separately protected key.
@@ -79,17 +84,17 @@ No recommendation in this register is owner-approved.
 - **Security implications:** Never log plaintext credentials. Separate runtime, migration and provisioning credentials. Rotations must preserve rollback.
 - **Performance implications:** Secret retrieval should be rare and cached only in protected process memory.
 - **Operational implications:** Key backup, rotation, key escrow and emergency decryption require documented responsibilities.
-- **Recommended option:** Application envelope encryption for the initial design, subject to a production secret-manager review. The key remains separate from the Central DB.
-- **Reason:** It provides a bounded initial design without assuming a deployment-specific secret platform.
+- **Owner-approved architecture baseline:** Use envelope encryption for tenant database credentials. Keep master encryption keys outside the application database. Production should use a protected secret manager/KMS where one is available and approved. Never log plaintext credentials. Rotation and access events are controlled and audited.
+- **Reason:** Envelope encryption separates encrypted tenant metadata from key custody, while allowing a deployment-approved KMS boundary.
 - **Implementation impact:** Central tenant connection metadata, key reference/version, decryption service and rotation procedures.
 - **Required tests:** Rotation, stale credential, key missing, key-loss recovery and secret logging checks.
-- **Approval requirement:** Owner approval of key storage and rotation responsibility.
+- **Approval requirement:** The architecture is owner-approved. Provider selection, key custody, rotation intervals and recovery procedures require deployment-specific validation and operational approval. No key or credential is generated by this decision.
 - **Dependencies:** Provisioning privileges, credential decryption context and backup encryption.
 
 ## TDR-005 - MySQL Least-Privilege Accounts
 
 - **Topic:** Separate MySQL responsibilities and minimum privileges.
-- **Current status:** Recommended - Pending Owner Approval
+- **Current status:** OWNER APPROVED - ARCHITECTURE BASELINE; SQL PLAN AND OPERATIONS GATED
 - **Context:** Dedicated users and grants are deferred. Accounts must cover provisioning, migration, runtime, backup and monitoring.
 - **Available options:**
   1. One root/shared account.
@@ -100,7 +105,7 @@ No recommendation in this register is owner-approved.
 - **Security implications:** Provisioning accounts must not be ordinary runtime accounts. Tenant runtime accounts must not access Central DB or other tenants.
 - **Performance implications:** Additional accounts have negligible runtime impact. Provisioning complexity affects provisioning throughput.
 - **Operational implications:** Account rotation and privileged automation require explicit key and credential processes.
-- **Recommended option:** Separate Central Runtime, Central Migration, Database Provisioning, Central Registry, dedicated per-Tenant Runtime, Tenant Migration, Backup/Restore and Monitoring responsibility classes. Database Provisioning and Central Registry must never share a credential. One dedicated encrypted runtime credential per Tenant DB is the default recommendation.
+- **Owner-approved architecture baseline:** Separate Central Runtime, Central Migration, Database Provisioning, Central Registry, dedicated per-Tenant Runtime, Tenant Migration, Backup/Restore and Monitoring responsibilities. Database Provisioning and Central Registry never share a credential. Tenant Migration is restricted to its intended tenant database; Tenant Runtime is restricted to one tenant and required runtime operations. No blanket DELETE privilege is granted by default.
 - **Minimum privileges:**
   - Central runtime: Central DB SELECT/INSERT/UPDATE and required stored procedure access; no DDL or blanket DELETE.
   - Central migration: Central DB DDL/DML plus migration table management.
@@ -113,13 +118,13 @@ No recommendation in this register is owner-approved.
 - **Reason:** Separation contains credential misuse and makes provisioning and runtime responsibilities auditable.
 - **Implementation impact:** Account bootstrap, grants, connection metadata and rotation scripts.
 - **Required tests:** Negative cross-tenant access, denied DDL for runtime users, migration success and backup restore in approved rehearsal.
-- **Approval requirement:** Owner approval is mandatory before accounts or grants are changed.
+- **Approval requirement:** The privilege architecture is owner-approved. A separate least-privilege SQL plan and explicit operational approval are mandatory before any MySQL user, password or grant is created or changed.
 - **Dependencies:** Credential encryption, provisioning and migration orchestration.
 
 ## TDR-006 - Domain and Organization Verification
 
 - **Topic:** Subdomain/custom-domain ownership and organization resolution.
-- **Current status:** Recommended - Pending Owner Approval
+- **Current status:** OWNER APPROVED - ARCHITECTURE BASELINE
 - **Context:** Tenant resolution may use verified subdomains, custom domains, organization code or invitation.
 - **Available options:**
   1. DNS TXT verification.
@@ -131,17 +136,17 @@ No recommendation in this register is owner-approved.
 - **Security implications:** Domain takeover and stale mapping are serious risks. Suspended organizations must stop domain access.
 - **Performance implications:** Resolution cache should have bounded TTL and verification-state invalidation.
 - **Operational implications:** Verification expiration and renewal require monitoring.
-- **Recommended option:** Verified subdomains plus DNS TXT verification for custom domains.
-- **Reason:** It supports both platform-hosted and custom-domain options while keeping mapping server-validated.
+- **Owner-approved architecture baseline:** DNS TXT is the primary custom-domain ownership verification mechanism. A domain can be activated only after successful verification and controlled approval. Enforce unique tenant-domain mapping, require re-verification after ownership changes and audit verification, approval and activation events.
+- **Reason:** DNS TXT provides explicit ownership proof while server-controlled activation and uniqueness checks prevent tenant-domain ambiguity.
 - **Implementation impact:** Domain tables, verification challenges, status and cache invalidation.
 - **Required tests:** Duplicate domain, takeover, expired verification, suspended tenant, renewal and DNS change.
-- **Approval requirement:** Owner approval of custom-domain support policy.
+- **Approval requirement:** The verification architecture is owner-approved. Domain-specific approval, DNS/provider configuration, renewal timing and operational ownership must be validated before enabling custom domains.
 - **Dependencies:** Tenant resolution and organization lifecycle.
 
 ## TDR-007 - Password Reset and Account Recovery
 
 - **Topic:** Separate recovery for platform and tenant identities.
-- **Current status:** Recommended - Pending Owner Approval
+- **Current status:** OWNER APPROVED - ARCHITECTURE BASELINE
 - **Context:** Platform Super Admin, Developer, Owner, Tenant Admin and Employee have different trust boundaries.
 - **Available options:**
   1. Separate central and tenant reset flows.
@@ -152,17 +157,17 @@ No recommendation in this register is owner-approved.
 - **Security implications:** Tokens must expire, be single-use and auditable. Email alone cannot resolve a tenant. Recovery abuse needs rate limits.
 - **Performance implications:** Reset flows are low-volume.
 - **Operational implications:** Developer recovery needs a stronger approved procedure and multiple independent checks.
-- **Recommended option:** Separate central and tenant reset workflows, with tenant context validated before tenant reset.
-- **Reason:** This preserves separate identity stores and prevents email ambiguity.
+- **Owner-approved architecture baseline:** Keep Central and Tenant recovery workflows separate. Resolve tenant context through a verified organization identifier or domain; never trust an arbitrary client-supplied tenant ID. Use hashed, expiring, single-use reset tokens, throttling and generic responses. On successful reset, invalidate the applicable sessions and API tokens and audit the event.
+- **Reason:** Separate recovery boundaries prevent identity and tenant ambiguity and limit token replay.
 - **Implementation impact:** Separate routes, reset tokens, MFA integration and audit events.
 - **Required tests:** Expired/replayed tokens, cross-tenant email, suspended tenant, Developer recovery, reset revocation.
-- **Approval requirement:** Owner approval for Developer and Super Admin recovery procedure.
+- **Approval requirement:** The architecture is owner-approved. Token lifetime, throttling thresholds, delivery channel, and the controlled Developer recovery procedure require implementation/security review before activation; recovery is disabled until those controls are configured.
 - **Dependencies:** MFA, identity storage and domain resolution.
 
 ## TDR-008 - Tenant Migration and Rollback
 
 - **Topic:** Central and tenant migration orchestration.
-- **Current status:** Recommended - Pending Owner Approval
+- **Current status:** OWNER APPROVED - ARCHITECTURE BASELINE; MIGRATION EXECUTION GATED
 - **Context:** Tenant databases require independent migration history and resumable provisioning/migration operations.
 - **Available options:**
   1. Direct Artisan commands per tenant.
@@ -173,17 +178,18 @@ No recommendation in this register is owner-approved.
 - **Security implications:** Use migration credentials separate from runtime credentials. Validate tenant state and database identity before migration.
 - **Performance implications:** Scheduling must avoid all tenants migrating concurrently. Batch or maintenance windows reduce peak load.
 - **Operational implications:** Forward-only migrations are safer than automatic rollback. Partial migrations require recovery and compatibility plans.
-- **Recommended option:** Central resumable migration orchestration with tenant migration state, locking, idempotency, forward-only migrations and explicit large-tenant scheduling.
-- **Reason:** It supports partial failure recovery without destructive database operations.
+- **Owner-approved architecture baseline:** Use a central migration orchestration service. Keep central migration state centrally and migration history separately in each tenant database. Use concurrency locks, idempotent and resumable retries. A failure in one tenant must not roll back successful migrations elsewhere. Production schema changes are forward-only; corrective migrations are preferred to automatic rollback.
+- **Recovery baseline:** Verify a recovery point before destructive changes. Destructive recovery or restore requires explicit separate approval. Record failed migration details and affected tenant; retry operations must be idempotent.
+- **Reason:** Central coordination provides auditable progress while tenant-local migration history and forward fixes reduce cross-tenant failure impact.
 - **Implementation impact:** Central migration state, queue jobs, migration locks and tenant versioning.
 - **Required tests:** Duplicate execution, interruption, retry, partial migration, lock timeout, maintenance mode and rollback limitations.
-- **Approval requirement:** Owner approval for migration runner and maintenance policy.
+- **Approval requirement:** The orchestration and recovery architecture is owner-approved. Runner implementation, maintenance windows, production execution and any destructive operation require separate implementation/operational approval.
 - **Dependencies:** Provisioning, backup tooling and dedicated migration privileges.
 
 ## TDR-009 - Cross-Tenant Reporting
 
 - **Topic:** Platform-wide reporting without cross-database SQL joins.
-- **Current status:** Recommended - Pending Owner Approval
+- **Current status:** OWNER APPROVED - ARCHITECTURE BASELINE; DETAIL ACCESS GATED
 - **Context:** Organization-level reports stay local. Platform reporting requires controlled aggregate or fan-out collection.
 - **Available options:**
   1. Central snapshot collection.
@@ -195,17 +201,17 @@ No recommendation in this register is owner-approved.
 - **Security implications:** Every tenant result needs validation and audit. Employee-level detail requires separate authorization.
 - **Performance implications:** Fan-out must parallelize/batch within limits and support timeouts.
 - **Operational implications:** Partial tenant failure must be visible and not produce misleading totals.
-- **Recommended option:** Aggregate snapshots for default global dashboards; fan-out for authorized on-demand reports; dedicated read models later if scale requires them.
-- **Reason:** It avoids joins across independent databases and separates aggregate monitoring from sensitive detail.
+- **Owner-approved architecture baseline:** Central reporting uses controlled orchestration; aggregate reporting is the default. Detailed tenant business-data access requires explicit authorization and audit. Super Admin platform authority alone does not grant unrestricted tenant data access. Exceptional break-glass detail access is denied by default until a separately approved, audited emergency procedure exists.
+- **Reason:** Controlled aggregation supports platform monitoring without turning platform authority into unrestricted tenant access.
 - **Implementation impact:** Reporting jobs, snapshot schema, fan-out collector and audit.
 - **Required tests:** Tenant isolation, partial failure, stale snapshot, pagination and cross-tenant authorization.
-- **Approval requirement:** Owner approval of reporting data retention and detail access.
+- **Approval requirement:** The access boundary is owner-approved. Retention period, detail-access purpose/approver and any emergency procedure require business/security validation before detailed reporting is enabled.
 - **Dependencies:** Developer Console, audit, tenant status and queue context.
 
 ## TDR-010 - Queue and Background Tenant Context
 
 - **Topic:** Tenant-safe background jobs, notifications and exports.
-- **Current status:** Recommended - Pending Owner Approval
+- **Current status:** OWNER APPROVED - ARCHITECTURE BASELINE; JOB EXECUTION GATED
 - **Context:** Queue worker reuse can leak in-memory tenant connections and authorization state.
 - **Available options:**
   1. Tenant ID in payload and revalidate centrally.
@@ -216,21 +222,20 @@ No recommendation in this register is owner-approved.
 - **Security implications:** Jobs must not contain database credentials or secrets. Worker must validate tenant status and authorization/audit context.
 - **Performance implications:** Resolving tenant context per job adds a central lookup and connection setup.
 - **Operational implications:** Failed/suspended tenant jobs need retry policy and cleanup.
-- **Recommended option:** Carry opaque tenant ID plus job type in signed/validated payload data, revalidate status centrally and configure the connection only for the job.
-- **Reason:** It allows tenant work while preventing stale worker context and credential exposure.
+- **Owner-approved architecture baseline:** Every tenant-related job carries an explicit tenant identifier, never database credentials. Resolve and validate tenant identity and active status for every execution, configure tenant connections through the controlled lifecycle, and clear connection/context on completion or failure. Retries repeat validation and cannot inherit context from another job. Failures retain tenant-safe identifiers/correlation data and sanitized diagnostics only.
+- **Reason:** Per-job validation and cleanup prevent worker reuse from carrying identity or connection state across tenants.
 - **Implementation impact:** Job base type, tenant context manager, cleanup middleware and failed-job audit.
 - **Required tests:** Worker reuse, suspended tenant, invalid tenant ID, retry, notification/export isolation and exception cleanup.
-- **Approval requirement:** Owner approval before tenant-aware queues are implemented.
+- **Approval requirement:** The architecture is owner-approved. Queue implementation, retry limits, diagnostic retention and load testing require separate implementation/operational approval.
 - **Dependencies:** Tenant registry, connection lifecycle and cache separation.
 
 ## TDR-011 - Backup and Disaster Recovery
 
 - **Topic:** Central, tenant and storage backup and restore.
-- **Current status:** Owner Decision Required
+- **Current status:** OWNER APPROVED - ARCHITECTURE BASELINE; TARGETS PROVISIONAL
 - **Context:** Source-code changes use the approved Git workflow; a separate
-  local project copy is not an implementation gate. Database, tenant and
-  storage backup/recovery policy remains an owner decision, and RPO/RTO targets
-  are not finalized.
+  local project copy is not an implementation gate. Central, tenant and private
+  storage backup/recovery are separate operational responsibilities.
 - **Available options:**
   1. Logical mysqldump backups plus private storage snapshot.
   2. Percona XtraBackup physical backups for point-in-time recovery.
@@ -240,18 +245,18 @@ No recommendation in this register is owner-approved.
 - **Security implications:** Backups must be encrypted and key recovery must be separate. Restore access must be audited.
 - **Performance implications:** Backup load and retention affect storage and database performance.
 - **Operational implications:** Restore rehearsals and monitoring are mandatory.
-- **Recommended option:** Provision per-tenant and central MySQL backups with encrypted snapshots and point-in-time capability. Select tooling after RPO/RTO approval.
-- **Reason:** It supports organization-level restore and platform recovery without choosing an owner-specific RPO/RTO.
+- **Owner-approved architecture baseline:** Maintain separate Central Registry and per-tenant database recovery procedures; use encrypted backups with protected off-site copies, defined retention, integrity verification and scheduled restore drills. Validate tenant registry, tenant database and credential consistency after restore. Provisional service objectives are RPO 24 hours and RTO 8 hours; these are targets for infrastructure validation and restore testing, not claims of achieved service levels.
+- **Reason:** The baseline provides separate recovery boundaries and measurable provisional objectives without claiming deployed capability.
 - **Implementation impact:** Scheduling, retention, encryption, restore runbooks and verification.
 - **Required tests:** Restore sample, integrity, tenant isolation, key recovery, PITR and platform-wide rehearsal.
-- **Approval requirement:** Owner must approve RPO/RTO, retention and production-grade rehearsal scope.
+- **Approval requirement:** The recovery architecture and provisional targets are owner-approved. Infrastructure capacity, final retention schedule, selected tooling, key custody and target achievement require validation and separate operational approval before production use.
 - **Dependencies:** Encryption key management and least-privilege backup account.
 
 ## TDR-013 - Developer Account Uniqueness and Lifecycle
 
 - **Topic:** Enforcing exactly one personal Developer account.
 - **Current status:** Accepted - Previously Finalized
-- **Context:** Exactly one Developer account exists in the Central DB with permanent `super_admin` and `platform.developer_console.access`, owner-approved WebAuthn passkeys and one central session.
+- **Context:** Before secure bootstrap completes, zero Developer identities may exist. The schema must prevent more than one; after successful bootstrap, exactly one Developer identity exists in the Central DB with permanent `super_admin` and `platform.developer_console.access`, owner-approved WebAuthn passkeys and one central session.
 - **Available options:**
   1. One-row/dedicated singleton table with database uniqueness.
   2. Unique application flag on a platform-user record.
@@ -271,7 +276,7 @@ No recommendation in this register is owner-approved.
 ## TDR-012 - First-Session Marker Ownership
 
 - **Topic:** Ownership and synchronization of `organizations.first_session_activated_at`.
-- **Current status:** Recommended - Pending Owner Approval
+- **Current status:** OWNER APPROVED - ARCHITECTURE BASELINE
 - **Context:** The marker is authoritative for the initial zero-active-session exception and must survive session closure and creation.
 - **Available options:**
   1. Authoritative in the Central Platform DB.
@@ -282,18 +287,18 @@ No recommendation in this register is owner-approved.
 - **Security implications:** Central mirroring is unnecessary cross-database data exposure. Tenant authority limits marker access to tenant context.
 - **Performance implications:** A tenant-only marker avoids cross-database writes.
 - **Operational implications:** Tenant restore restores the marker with tenant data. Central restore does not alter it.
-- **Recommended option:** Authoritative Tenant DB field in `organizations.first_session_activated_at`; no mirror.
-- **Reason:** Activation is tenant-local and must be atomic with the active-session rule. Cross-database updates have no atomic transaction guarantee.
+- **Owner-approved architecture baseline:** The Tenant DB is authoritative for `organizations.first_session_activated_at`; do not maintain a duplicate Central DB marker. After restore/recovery, derive and reconcile session state from authoritative tenant data while preserving transactional and concurrency-safe activation.
+- **Reason:** First-session activation is a tenant-local invariant and must commit atomically with tenant session state.
 - **Implementation impact:** Tenant activation service updates marker and session state in one transaction. Central registry stores no authority copy.
 - **Required tests:** First activation, concurrency, failed activation, closure, new session, tenant backup restore and central restore.
-- **Approval requirement:** Owner approval to confirm tenant authority.
+- **Approval requirement:** Tenant authority and no Central mirror are owner-approved. Schema creation and activation implementation remain unauthorized.
 - **Dependencies:** Tenant restore, session activation locking and Central/Tenant DB architecture.
 
 ## TDR-014 - Provisioning and Central Registry Credential Separation
 
 - **Decision ID:** TDR-014
 - **Topic:** Separation of database provisioning, Central Registry and migration credentials.
-- **Current status:** Recommended - Pending Owner Approval
+- **Current status:** OWNER APPROVED - ARCHITECTURE BASELINE; CREDENTIAL OPERATIONS GATED
 - **Context:** Organization provisioning requires database creation, Central metadata writes and Tenant schema migrations. A combined credential would give both database-administration and application-level access to one compromise target.
 - **Available options:**
   1. One combined provisioning credential.
@@ -304,18 +309,18 @@ No recommendation in this register is owner-approved.
 - **Security implications:** The database credential must not access Central application metadata. The Central credential must not create or drop databases or manage grants.
 - **Performance implications:** Additional credential resolution may add provisioning latency only.
 - **Operational implications:** Provisioning retry and crash recovery must identify which component completed.
-- **Recommended option:** Separate Database Provisioning, Central Registry, Tenant Migration and Tenant Runtime responsibilities, with short-lived credentials where practical.
-- **Reason:** It prevents one compromise from gaining both database-administration and application-registry capabilities.
+- **Owner-approved architecture baseline:** Keep Database Provisioning, Central Registry, Tenant Migration and Tenant Runtime responsibilities and credentials separate. The provisioning identity has only the scope necessary for approved provisioning; Central Registry has no server-wide provisioning privileges. Use short-lived provisioning credentials where practical.
+- **Reason:** Separation prevents a single credential compromise from combining server provisioning and Central application access.
 - **Implementation impact:** Provisioning components, isolated connections, state records and credential secrets.
 - **Required tests:** Partial failure, duplicate request, concurrency, credential expiry and cross-privilege denial.
-- **Approval requirement:** Owner approval before any provisioning credential or account exists.
+- **Approval requirement:** Credential boundaries are owner-approved. The SQL plan, real accounts, passwords and credential operations require separate explicit operational approval.
 - **Dependencies:** Central registry, encrypted credentials, migration orchestration and backup.
 
 ## TDR-015 - Per-Tenant Runtime Credentials
 
 - **Decision ID:** TDR-015
 - **Topic:** Database credential model for normal tenant operations.
-- **Current status:** Recommended - Pending Owner Approval
+- **Current status:** OWNER APPROVED - ARCHITECTURE BASELINE; CREDENTIAL OPERATIONS GATED
 - **Context:** Tenant runtime access must be isolated by database, not only by application authorization.
 - **Available options:**
   1. One credential per Tenant DB.
@@ -326,18 +331,18 @@ No recommendation in this register is owner-approved.
 - **Security implications:** Per-tenant credentials must have no CREATE/DROP/GRANT or Central/provisioning access.
 - **Performance implications:** Connection and credential pools may exhaust database or worker limits.
 - **Operational implications:** Tenant-specific rotation, stale connection cleanup and queue worker isolation are required.
-- **Recommended option:** One dedicated encrypted runtime credential per Tenant DB is the default. A shared pool is only a future alternative if equivalent database-level isolation is demonstrated and separately owner-approved.
+- **Owner-approved architecture baseline:** Use one dedicated encrypted runtime credential per Tenant DB by default. A shared pool is not an approved alternative now; it may be reconsidered only through a future owner-approved decision after equivalent database-level isolation is demonstrated.
 - **Reason:** Database-level isolation is stronger and easier to audit than application-only routing.
 - **Implementation impact:** Central credential registry, decryption, dynamic connections and job cleanup.
 - **Required tests:** Tenant switch, worker reuse, wrong tenant, suspended tenant, rotation and connection exhaustion.
-- **Approval requirement:** Owner approval of the credential model and secret storage.
+- **Approval requirement:** The credential model is owner-approved. Account creation, secret storage integration, rotation and connection limits require implementation and operational approval.
 - **Dependencies:** Credential encryption, Tenant DB registry, connection lifecycle and queue architecture.
 
 ## TDR-016 - Developer Singleton Schema
 
 - **Decision ID:** TDR-016
 - **Topic:** Database-level exactly-one Developer account designation.
-- **Current status:** Recommended - Pending Owner Approval
+- **Current status:** OWNER APPROVED - ARCHITECTURE BASELINE; IMPLEMENTATION GATED
 - **Context:** The exactly-one Developer requirement is finalized; a uniqueness constraint is not enough to prove that exactly one row exists after bootstrap.
 - **Available options:**
   1. `platform_users` designation.
@@ -348,18 +353,18 @@ No recommendation in this register is owner-approved.
 - **Security implications:** Duplicate or stale Developer identities can escalate cross-tenant access.
 - **Performance implications:** Singleton validation is low-frequency.
 - **Operational implications:** Replacement requires deactivation, audit and session revocation.
-- **Recommended option:** Separate `platform_developer_identity` singleton table with a foreign key and database uniqueness, plus concurrency-safe bootstrap and exactly-one verification.
-- **Reason:** It makes uniqueness independently enforceable and keeps role/capability authorization separate.
+- **Owner-approved architecture baseline:** Use a dedicated `platform_developer_identity` singleton designation with a foreign key and database-enforced uniqueness. Zero rows may exist before secure bootstrap; the constraint prevents more than one; successful bootstrap must verify exactly one valid identity. Keep `super_admin` and `platform.developer_console.access` as separate authorization checks.
+- **Reason:** The singleton constraint prevents duplicate designation independently of application checks while preserving the approved role/capability boundary.
 - **Implementation impact:** Central schema, bootstrap lock, MFA, account lifecycle and restore reconciliation.
 - **Required tests:** Duplicate designation, concurrent bootstrap, partial bootstrap, deactivation, replacement and restore.
-- **Approval requirement:** Owner approval of the implementation schema; finalized exactly-one requirement remains accepted.
+- **Approval requirement:** The schema-level singleton pattern is owner-approved. Schema creation, one-time bootstrap and restore/recovery execution remain unauthorized until separately approved.
 - **Dependencies:** Central authentication, MFA, capability model and backup recovery.
 
 ## TDR-017 - Runtime DELETE Privilege Minimization
 
 - **Decision ID:** TDR-017
 - **Topic:** Restricting physical deletion for runtime accounts.
-- **Current status:** Recommended - Pending Owner Approval
+- **Current status:** OWNER APPROVED - ARCHITECTURE BASELINE; TABLE-SPECIFIC OPERATIONS GATED
 - **Context:** Runtime `DELETE` can remove historical or audit data if granted uniformly.
 - **Available options:**
   1. Blanket runtime DELETE.
@@ -370,11 +375,11 @@ No recommendation in this register is owner-approved.
 - **Security implications:** Audit, session, attendance and punch data need stronger protection.
 - **Performance implications:** Soft deletion may require indexes and reporting filters.
 - **Operational implications:** Physical deletion needs maintenance credentials and exception procedures.
-- **Recommended option:** No blanket DELETE; table-specific minimal DELETE only for justified temporary data; restricted deletion service for approved sensitive operations.
+- **Owner-approved architecture baseline:** No blanket runtime DELETE. Any justified DELETE permission must be explicitly scoped to named tables and operations, documented, and separately approved. Sensitive deletion uses a restricted service with authorization, reason and audit; historical records default to lifecycle/correction controls that preserve original data.
 - **Reason:** Historical, security and correction records require stronger integrity safeguards.
 - **Implementation impact:** Table-specific grants, lifecycle states, cleanup jobs and deletion audit.
 - **Required tests:** Audit/attendance/punch deletion denial, cascade protection, approved cleanup and restore.
-- **Approval requirement:** Owner approval of table-specific grant and retention policy.
+- **Approval requirement:** The no-blanket-DELETE rule is owner-approved. Any table-specific grant, SQL change or destructive action requires a separate least-privilege plan and explicit operational approval.
 - **Dependencies:** Data schema, backup/restore and audit requirements.
 
 ## TDR-018 - Developer WebAuthn Passkey Policy

@@ -1,5 +1,8 @@
 # Developer Console Architecture
 
+This architecture is owner-approved as of 2026-12-03. It does not authorize
+implementation, credential changes or database operations.
+
 ## Purpose
 
 The Developer Console is an additional capability for the single central Developer identity. It is not a role or identity.
@@ -61,7 +64,7 @@ unapproved credential state.
 The Developer account is a unique Central Platform identity, not a separate
 role or tenant account.
 
-Recommended database-level controls:
+Owner-approved database-level baseline:
 
 - Store the permanent personal account in `platform_users`.
 - Add a dedicated one-row or designated-identity table whose primary/unique key
@@ -72,7 +75,7 @@ Recommended database-level controls:
   application validation.
 - Never implement uniqueness by only querying `super_admin` rows.
 
-Recommended application controls:
+Required application controls when implementation is separately authorized:
 
 - Bootstrap creation is concurrency-safe and only permitted in an approved
   bootstrap state.

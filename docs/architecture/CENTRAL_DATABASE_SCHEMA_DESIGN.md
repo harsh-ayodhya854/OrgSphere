@@ -1,5 +1,9 @@
 # Central Database Schema Design
 
+This is a conceptual schema within the owner-approved architecture baseline.
+No database schema or migration has been created; names and field details
+remain subject to implementation review.
+
 ## ER Overview
 
 ```mermaid

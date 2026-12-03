@@ -1,5 +1,9 @@
 # Storage, Queues and Tenant Context
 
+The tenant-context, storage and queue-isolation architecture is owner-approved
+as of 2026-12-03. No implementation or infrastructure configuration is
+authorized by this documentation.
+
 ## Storage Namespaces
 
 Tenant files use an opaque tenant identifier or tenant-scoped prefix. Public URLs are never treated as authorization. Private media is served through an authorized controller or signed URL.

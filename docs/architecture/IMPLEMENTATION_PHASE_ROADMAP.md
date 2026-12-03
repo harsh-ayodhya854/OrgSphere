@@ -1,7 +1,10 @@
 # Implementation Phase Roadmap
 
-Phase 1 is planning only. Phase 1.1 reconciles the documentation and evaluates
-technical decisions. Neither phase authorizes later implementation.
+Phase 1 planning and documentation are complete. Phase 1.1 reconciled the
+documentation and technical decisions; the owner-approved architecture
+baseline was recorded on 2026-12-03.
+Neither architecture approval nor documentation completion authorizes later
+implementation. Historical completion reports retain their original status.
 
 ## Current governance
 
@@ -10,9 +13,11 @@ technical decisions. Neither phase authorizes later implementation.
 - The separate local OrgSphere source-code backup workflow is discontinued.
   Database and production backup, restore, retention and disaster-recovery
   requirements remain in force.
+- Architecture baseline: owner-approved 2026-12-03; implementation and
+  operational actions remain separately gated.
 - Developer WebAuthn Passkey policy: owner-approved.
-- Central vs Tenant authentication guard/session separation: pending owner
-  decision.
+- Central vs Tenant authentication, guard, provider, route, middleware, session
+  and token boundaries: owner-approved architecture.
 - MySQL users and privileges: deferred until a separate least-privilege plan
   is approved.
 - Phase 2 implementation: not authorized.
@@ -20,40 +25,41 @@ technical decisions. Neither phase authorizes later implementation.
 ## Phase 1.1 - Architecture reconciliation
 
 - Objective: reconcile Phase 0/Phase 1 evidence and produce an owner-review baseline.
-- Status: Documentation execution completed - Owner review pending
+- Status: Documentation execution completed; architecture baseline subsequently approved
 - Scope: inventory, stale-reference correction, session marker decision, technical register and completion report.
 - Out of scope: implementation, database operations, package changes and backup creation.
-- Approval gate: owner review of documentation.
+- Approval gate: architecture baseline approved; implementation authorization remains separate.
 
 ## Phase 1.2 - Final architecture clarification
 
 - Objective: clarify privilege separation, marker ownership, recovery and Developer uniqueness.
-- Status: documentation execution completed; owner review pending
+- Status: documentation execution completed; architecture baseline subsequently approved
 - Scope: least privilege, backup/recovery, Developer account architecture and documentation alignment.
 - Out of scope: implementation, database operations, package changes and backup creation.
-- Approval gate: owner review and architecture acceptance.
+- Approval gate: architecture baseline approved; implementation authorization remains separate.
 
 ## Phase 1.3 - Final security and schema clarification
 
 - Objective: separate provisioning credentials, refine tenant runtime isolation, Developer singleton enforcement and DELETE minimization.
-- Status: documentation execution completed; owner review pending
+- Status: documentation execution completed; architecture baseline subsequently approved
 - Scope: security/schema clarification and consolidated technical decisions.
 - Out of scope: implementation, database operations, package changes and backup creation.
-- Approval gate: owner review and architecture acceptance.
+- Approval gate: architecture baseline approved; implementation authorization remains separate.
 
 ## Phase 1.3.1 - Final architecture documentation correction
 
 - Objective: reconcile the five Phase 1.3 review findings.
-- Status: Documentation correction completed - Owner review pending
+- Status: Documentation correction completed; architecture baseline subsequently approved
 - Scope: runtime DELETE policy, provisioning credential separation, Tenant runtime credential priority, Developer identity ER relationship and Phase 1.1 status wording.
 - Out of scope: implementation, database operations, package changes and backup creation.
-- Approval gate: owner review and architecture acceptance.
+- Approval gate: architecture baseline approved; implementation authorization remains separate.
 
 ## Phase 2 - Central Platform Database Foundation
 
 - Objective: Design and implement central platform persistence.
-- Prerequisites: Phase 1 review, architecture and account proposal approval,
-  and explicit owner authorization.
+- Prerequisites: owner-approved architecture baseline, a separately approved
+  least-privilege SQL plan for any database operations, and explicit
+  implementation authorization.
 - Scope: Central migrations, registry, bootstrap state.
 - Out of scope: Tenant provisioning and application authentication.
 - Database: Central only.
@@ -75,7 +81,9 @@ technical decisions. Neither phase authorizes later implementation.
 ## Phase 4 - Organization Provisioning and Tenant Database Management
 
 - Objective: Automatic tenant provisioning and lifecycle.
-- Prerequisites: Backup, credentials, migration and rollback design approved.
+- Prerequisites: owner-approved backup, credential, migration and rollback
+  architecture; deployment-specific validation and separate operational
+  approval; explicit implementation authorization.
 - Scope: Organization creation, provisioning, tenant registry, retry and suspension.
 - Out of scope: Tenant business modules.
 - Database: Central and created tenant databases.
@@ -85,7 +93,8 @@ technical decisions. Neither phase authorizes later implementation.
 ## Phase 5 - Tenant Authentication and Custom RBAC
 
 - Objective: Tenant Admin/Employee authentication and deny-wins authorization.
-- Prerequisites: Tenant provisioning and RBAC decision.
+- Prerequisites: Tenant provisioning plus separately authorized tenant
+  authentication and RBAC implementation.
 - Scope: Tenant guard, custom roles, permissions and suspension.
 - Out of scope: Developer Console.
 - Database: Tenant.

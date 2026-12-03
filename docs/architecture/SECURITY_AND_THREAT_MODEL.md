@@ -1,5 +1,10 @@
 # Security and Threat Model
 
+The architecture baseline in this threat model was owner-approved on
+2026-12-03. That approval does not implement mitigations or authorize
+application, database, credential or infrastructure changes. Security
+validation and deployment gates remain in force.
+
 ## Guarded Assets
 
 - Central identities and MFA factors

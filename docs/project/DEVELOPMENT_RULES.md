@@ -11,8 +11,9 @@
 - Keep changes within the explicitly approved phase. Phase 0 is a completed
   foundation phase. Phase 1 planning and Phase 1.1 reconciliation are
   documentation phases; neither authorizes implementation.
-- Phase 1.3.1 documentation correction is complete; owner review remains
-  pending.
+- The architecture baseline is owner-approved as recorded in the
+  [`Technical Decision Register`](../architecture/TECHNICAL_DECISION_REGISTER.md).
+  Approval of architecture is not implementation authorization.
 - Phase 2 is not approved or started. Do not implement application functionality,
   migrations, provisioning, authentication or tenant authorization.
 - Do not connect this project to `attendance_app`, create databases or MySQL
@@ -25,5 +26,6 @@
   development phase gate. Git does not replace database, production disaster
   recovery, retention, or restore requirements.
 - Record environment and verification evidence in the project documentation.
-- Avoid claiming future architecture decisions until the owner has approved
-  them.
+- Distinguish approved architecture from implementation, deployment and
+  operational authorization. Do not claim that a documented capability is
+  implemented or operational.

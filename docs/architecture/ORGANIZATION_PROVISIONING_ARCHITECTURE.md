@@ -1,5 +1,10 @@
 # Organization Provisioning Architecture
 
+The provisioning architecture, including separation of Database Provisioning,
+Central Registry, Tenant Migration and Tenant Runtime responsibilities, is
+owner-approved as of 2026-12-03. No provisioning, credential or database
+operation is authorized by this documentation.
+
 ## Provisioning States
 
 - Pending

@@ -57,19 +57,25 @@ flowchart TD
     G -->|Yes| Y[Allow]
 ```
 
-## Spatie Permission Isolation Recommendation
+## Owner-Approved Authorization Architecture
 
-Spatie Permission 8.5 is not currently installed. It must not be installed or assumed in Phase 1.
+Spatie Laravel Permission is owner-approved for organization-level custom roles
+and permissions, isolated within each tenant database. It is not currently
+installed; this architecture approval does not authorize package installation
+or application implementation.
 
-The isolation risks include `PermissionRegistrar` singleton state, guard and team configuration, global caches, morph relations, queue workers and cross-database Role/Permission models.
+Platform-level Super Admin capabilities use a separate central authorization
+layer backed by central identities and records. Tenant roles and permissions
+must never grant platform privileges.
 
-Recommended approach pending approval:
+The tenant permission registrar, guard, models and cache must stay within the
+validated tenant boundary. A global registrar must not switch between Central
+and Tenant database connections at request time.
 
-- Do not use one global package configuration that switches database connections at request time.
-- Keep central authorization in a central service or central authorization tables.
-- Keep tenant authorization in tenant services/tables.
-- If Spatie is adopted later, prove it in isolated tests for cache, permission registrar, guard and queue behavior before production use.
-- Prefer a small first-party authorization service if package isolation cannot be proven safely.
+Before an authorized implementation can be used, verify package compatibility
+and test registrar state, cache namespaces, guard separation, morph relations,
+queue worker reuse, revocation and cross-tenant denial. These are implementation
+and security-validation gates, not pending architecture selection.
 
 ## Resource Enforcement
 

@@ -70,10 +70,12 @@ for the approved access principles.
 ## Current Development Status
 
 - The repository contains a fresh Laravel project foundation.
-- Phase 1 architecture planning and related documentation phases are complete;
-  owner review and some architecture decisions remain pending.
-- Central vs Tenant authentication guard and session separation remains
-  pending owner decision.
+- Phase 1 architecture planning and related documentation phases are complete.
+  The owner-approved architecture baseline was recorded on 2026-12-03; see the
+  [technical decision register](docs/architecture/TECHNICAL_DECISION_REGISTER.md).
+- Central vs Tenant authentication, guard, provider, route, middleware, session,
+  and token boundaries are owner-approved architecture. They are not yet
+  implemented and remain subject to separate phase authorization.
 - Git workflow adoption is complete. Git is the official and mandatory
   version-control workflow for authorized project changes.
 - The application remains a foundation; Attendance Management, central and
@@ -133,7 +135,9 @@ authentication, and business modules remain future implementation work.
 - [Authorization and RBAC architecture](docs/architecture/AUTHORIZATION_AND_RBAC_ARCHITECTURE.md)
   — approved role and access principles.
 - [Technical Decision Register](docs/architecture/TECHNICAL_DECISION_REGISTER.md)
-  — approved, deferred, and pending decisions.
+  — owner-approved architecture baseline and implementation/operational gates.
+- [Architecture decision finalization report](docs/project/ARCHITECTURE_DECISIONS_FINALIZATION_REPORT.md)
+  — approval reconciliation, validation and remaining gates.
 - [Architecture implementation roadmap](docs/architecture/IMPLEMENTATION_PHASE_ROADMAP.md)
   — future phases; not an implementation authorization.
 

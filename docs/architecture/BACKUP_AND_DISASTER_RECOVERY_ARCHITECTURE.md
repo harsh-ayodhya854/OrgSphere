@@ -1,7 +1,8 @@
 # Backup and Disaster Recovery Architecture
 
-This is a proposed future implementation policy. No backup is created or
-scheduled in Phase 1.2.
+This backup and disaster-recovery architecture was owner-approved on
+2026-12-03. It is not evidence that backup tooling is configured or a backup is
+created or scheduled. No backup was created or scheduled in Phase 1.2.
 
 ## Backup Responsibility Classes
 
@@ -190,17 +191,22 @@ Impact: affected tenant unavailable; other tenants isolated.
 Validation: migration history, schema compatibility, marker/session state,
 integrity and a guarded retry or restore.
 
-## RPO and RTO Options
+## Provisional RPO and RTO Targets
 
-| Option | RPO example | RTO example | Operational and financial implication |
+Owner-approved provisional targets are **RPO 24 hours** and **RTO 8 hours**.
+They are not achieved service levels. Infrastructure capacity, final
+retention/tooling choices and restore tests must validate these targets before
+production commitments.
+
+The following ranges are illustrative architecture-planning comparisons, not
+additional selected targets:
+
+| Option | Illustrative RPO | Illustrative RTO | Operational and financial implication |
 |---|---|---|---|
 | Basic | 24 hours | 24-48 hours | Lowest cost; highest data-loss and outage risk |
 | Standard | 1-4 hours | 4-8 hours | Daily/periodic baseline, binary-log or periodic snapshots |
 | Resilient | 15-60 minutes | 1-4 hours | Frequent snapshots/logs, prepared restore capacity |
 | Near-continuous | 5-15 minutes | 15-60 minutes | Highest cost/complexity; replicated storage/PITR and rehearsal |
-
-These are selectable planning ranges, not approved targets.
-Final RPO and RTO values require owner approval.
 
 ## Backup Tooling Comparison
 

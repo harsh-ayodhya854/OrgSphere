@@ -1,5 +1,9 @@
 # Session Management Business Rules
 
+The session lifecycle and first-activation marker ownership are part of the
+owner-approved architecture baseline recorded on 2026-12-03. Application
+implementation remains unauthorized.
+
 ## Lifecycle
 
 Valid session states:
@@ -32,11 +36,10 @@ The rule applies to draft, scheduled, active and closed sessions in the organiza
 
 ## Authoritative Marker Ownership
 
-The recommended owner-reviewed design is to store
-`organizations.first_session_activated_at` in the Tenant DB. The tenant
+The owner-approved design stores `organizations.first_session_activated_at`
+in the Tenant DB. The tenant
 `organizations` table owns the value because first-session activation is an
 organization-session transaction wholly within the Tenant DB.
-This ownership recommendation is pending owner approval.
 
 The Central Platform DB stores organization lifecycle and tenant registry
 status, but does not own or infer the first-session marker. No cross-database

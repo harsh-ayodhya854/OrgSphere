@@ -1,8 +1,9 @@
 # Database Least-Privilege Proposal
 
-No database account or privilege is created in Phase 1. The classes below are
-architectural responsibility boundaries and require explicit owner approval
-before implementation.
+The least-privilege responsibility architecture is owner-approved as of
+2026-12-03. No database account, password or privilege is created by that
+approval. A separate concrete SQL plan and explicit operational authorization
+are required before any MySQL change.
 
 ## Responsibility Matrix
 
@@ -176,7 +177,7 @@ components:
 - **Tenant Runtime Credential:** performs normal tenant DML only within the
   intended Tenant DB.
 
-Status: **Recommended - Pending Owner Approval**.
+Status: **Owner-approved architecture baseline; SQL plan and credential operations remain separately gated.**
 
 Alternatives:
 

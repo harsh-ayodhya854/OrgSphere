@@ -20,7 +20,7 @@ erDiagram
 
 | Table | Purpose | Key design considerations |
 |---|---|---|
-| `organizations` | Tenant-local organization settings and lifecycle marker | PK; exactly one row; `first_session_activated_at` nullable in the Tenant DB; recommended Tenant-authoritative field; set exactly once by the tenant session activation service; owner approval pending |
+| `organizations` | Tenant-local organization settings and lifecycle marker | PK; exactly one row; `first_session_activated_at` nullable in the Tenant DB; owner-approved Tenant-authoritative field; set exactly once by the tenant session activation service; schema remains conceptual |
 | `users` | Tenant login identities | PK; unique normalized email/subject within tenant; password hash; status; timestamps |
 | `employees` | Employee master records | PK; stable employee number; user FK optional; branch/department/designation FKs; status |
 | `branches` | Organization locations | PK; name/code; status; unique code within tenant |

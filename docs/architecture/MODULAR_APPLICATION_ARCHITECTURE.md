@@ -1,8 +1,13 @@
 # Modular Application Architecture
 
-## Recommended Structure
+## Owner-Approved Modular Monolith Baseline
 
-Future implementation should use a modular Laravel layout beneath `app/Modules`, with central platform modules beneath `app/Platform`.
+The initial architecture is a Modular Monolith, not microservices. This
+direction is owner-approved; the illustrative directory layout below is a
+recommendation, not an existing implementation or mandated exact structure.
+
+Future implementation may use a modular Laravel layout beneath `app/Modules`,
+with central platform modules beneath `app/Platform`.
 
 ```text
 app/
@@ -29,7 +34,7 @@ routes/
   tenant/
 ```
 
-This structure is a recommendation, not an existing implementation.
+This structure is illustrative, not an existing implementation.
 
 ## Layer Responsibilities
 

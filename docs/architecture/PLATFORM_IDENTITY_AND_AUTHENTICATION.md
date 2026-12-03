@@ -1,5 +1,8 @@
 # Platform Identity and Authentication
 
+This authentication architecture was owner-approved on 2026-12-03.
+Implementation, deployment and security validation remain unauthorized.
+
 ## Authentication Domains
 
 Central and tenant authentication are separate.
@@ -8,6 +11,28 @@ Central and tenant authentication are separate.
 |---|---|---|---|
 | Central | Platform Super Admin and Developer identity | Central DB | Platform |
 | Tenant | Tenant users and employees | Tenant DB | One tenant |
+
+## Guard, Provider, Middleware and Route Boundaries
+
+| Boundary | Guard/provider | Route and middleware boundary |
+|---|---|---|
+| Central platform | `central` guard with `central_users` provider backed only by Central DB identities | Central platform route group uses `auth:central`; platform capabilities and `super_admin` policies apply here |
+| Tenant organization | `tenant` guard with `tenant_users` provider bound to one validated Tenant DB | Tenant route group resolves and validates tenant context, requires an active organization, then uses `auth:tenant`, tenant permissions and resource/branch policies |
+
+Tenant resolution and active-status validation must run before the tenant
+provider or tenant guard can query a Tenant DB. A client-supplied tenant ID
+alone is never authoritative. Central routes never use tenant identity
+providers; tenant routes never authenticate through the Central provider.
+These are architectural identifiers and middleware responsibilities, not
+implemented Laravel guards, providers, classes or routes.
+
+Central and tenant web sessions are logically isolated and use distinct,
+host-only cookies named `orgsphere_central_session` and
+`orgsphere_tenant_session`. Cookies must use secure, HTTP-only settings and
+must not set a cross-host `Domain` attribute. Session context, logout and
+invalidation remain within the matching identity boundary. A tenant session
+cannot authenticate a central user, and a central session does not itself
+authenticate a tenant user.
 
 ## Central Super Admin
 
@@ -68,7 +93,15 @@ Tenant switching is permitted only for authorized central Super Admin/Developer 
 
 ## API Tokens
 
-Sanctum guard and token boundaries remain an unresolved implementation decision. Any tenant token must be permanently bound to its original tenant. A token must not silently switch organizations or create a new tenant connection.
+Central and tenant API authentication are separate. Tenant tokens are
+permanently bound to one tenant. Every authenticated tenant API request
+validates token ownership, tenant identity and active status server-side; a
+client-supplied tenant ID alone is insufficient. A token cannot switch tenants
+or create a connection outside the validated lifecycle.
+
+Token expiry, revocation, rotation and audit are mandatory. Token issuance
+remains disabled for a domain until an explicit expiry and rotation policy is
+configured and validated; no universal token lifetime is assumed here.
 
 ## Suspension and Logout
 
@@ -76,7 +109,13 @@ Organization suspension blocks tenant login and invalidates or rejects existing 
 
 ## Password Reset
 
-Central and tenant password-reset workflows must remain separate. The implementation must verify tenant context, organization status and account ownership before issuing a reset.
+Central and tenant password recovery workflows remain separate. Resolve tenant
+context through a verified organization identifier or domain, never an
+arbitrary client-supplied tenant ID. Reset tokens are hashed, expiring and
+single-use. Apply throttling and generic responses, invalidate applicable
+sessions and API tokens after a successful reset, and audit sensitive recovery
+events. Exact token lifetime and throttling thresholds are implementation
+security settings and must be approved before enabling recovery.
 
 ## Developer Account Uniqueness
 

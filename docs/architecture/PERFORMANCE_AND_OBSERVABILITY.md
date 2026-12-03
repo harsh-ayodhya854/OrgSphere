@@ -1,5 +1,9 @@
 # Performance and Observability
 
+This performance and observability architecture is owner-approved as a
+planning baseline. Tuning, infrastructure configuration and implementation
+require separate authorization and measured validation.
+
 ## Database Connections
 
 Tenants are not configured at application startup. Each server process validates and configures tenant context only when an authorized operation requires it. Connection cleanup and context reset must be explicit.

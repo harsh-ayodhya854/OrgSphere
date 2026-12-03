@@ -172,10 +172,14 @@ choices.
 
 ## 10. Commit and Push
 
-- Architecture documentation commit: pending.
-- Push to `origin/main`: pending.
-- Remote commit verification: pending.
-- Final Git status: pending.
+- Architecture documentation commit: `be4f89c96bc73d71ec04589f997510869a85c6b8`
+  (`docs: finalize owner-approved architecture baseline`).
+- Push to `origin/main`: succeeded.
+- Remote verification: `git ls-remote origin refs/heads/main` returned the same
+  commit hash, `be4f89c96bc73d71ec04589f997510869a85c6b8`.
+- Git status after that push: clean and synchronized with `origin/main`.
+- This commit/push record is included in a subsequent documentation-only
+  follow-up commit that finalizes this report.
 
 ## 11. Remaining Blockers
 

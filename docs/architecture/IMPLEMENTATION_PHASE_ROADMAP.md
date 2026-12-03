@@ -3,6 +3,20 @@
 Phase 1 is planning only. Phase 1.1 reconciles the documentation and evaluates
 technical decisions. Neither phase authorizes later implementation.
 
+## Current governance
+
+- Every authorized project change must follow the official Git workflow in
+  [`../development/GIT_WORKFLOW.md`](../development/GIT_WORKFLOW.md).
+- The separate local OrgSphere source-code backup workflow is discontinued.
+  Database and production backup, restore, retention and disaster-recovery
+  requirements remain in force.
+- Developer WebAuthn Passkey policy: owner-approved.
+- Central vs Tenant authentication guard/session separation: pending owner
+  decision.
+- MySQL users and privileges: deferred until a separate least-privilege plan
+  is approved.
+- Phase 2 implementation: not authorized.
+
 ## Phase 1.1 - Architecture reconciliation
 
 - Objective: reconcile Phase 0/Phase 1 evidence and produce an owner-review baseline.

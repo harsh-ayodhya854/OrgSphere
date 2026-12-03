@@ -23,7 +23,7 @@
 | `TECHNICAL_DECISIONS_AND_OPEN_ISSUES.md` | Open architecture decisions | Consolidated planning register |
 | `TECHNICAL_DECISION_REGISTER.md` | Formal decision register | Created in Phase 1.1 |
 | `IMPLEMENTATION_PHASE_ROADMAP.md` | Future implementation phases | Not implementation authorization |
-| `../development/GIT_WORKFLOW.md` | Source-code version control and change-management workflow | Current approved project workflow |
+| `../development/GIT_WORKFLOW.md` | Mandatory source-code version control and change-management workflow | Official project workflow |
 | `PERFORMANCE_AND_OBSERVABILITY.md` | Scaling and observability baseline | Planning |
 | `PHASE_1_ARCHITECTURE_COMPLETION_REPORT.md` | Phase 1 historical completion report | Historical record |
 | `../../project/PHASE_1_1_COMPLETION_REPORT.md` | Phase 1.1 reconciliation report | Documentation execution completed |
@@ -39,6 +39,9 @@
 - Phase 1.2: documentation execution completed; owner review pending
 - Phase 1.3: documentation execution completed; owner review pending
 - Phase 1.3.1: documentation correction completed; owner review pending
-- Git-based source-code workflow: approved; local project-copy gate superseded
+- Git-based source-code workflow: official and mandatory; local project-copy workflow discontinued
 - Owner architecture review: pending
+- Central vs Tenant authentication guard/session separation: pending owner decision
+- MySQL users and privileges: deferred pending separate least-privilege approval
+- Developer WebAuthn Passkey policy: owner approved
 - Phase 2: not authorized

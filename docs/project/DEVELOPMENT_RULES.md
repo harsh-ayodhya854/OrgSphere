@@ -1,7 +1,8 @@
 # Development Rules
 
 - Git is the official version-control and source-code change-management
-  mechanism for OrgSphere. Follow
+  mechanism for OrgSphere, and every authorized project modification must be
+  tracked through Git. Inspect status before each task and follow
   [`../development/GIT_WORKFLOW.md`](../development/GIT_WORKFLOW.md) for every
   approved change.
 - Keep OrgSphere independent from the existing Attendance Management
@@ -10,7 +11,8 @@
 - Keep changes within the explicitly approved phase. Phase 0 is a completed
   foundation phase. Phase 1 planning and Phase 1.1 reconciliation are
   documentation phases; neither authorizes implementation.
-- The current roadmap is Phase 1.3 documentation execution completed; owner review is pending.
+- Phase 1.3.1 documentation correction is complete; owner review remains
+  pending.
 - Phase 2 is not approved or started. Do not implement application functionality,
   migrations, provisioning, authentication or tenant authorization.
 - Do not connect this project to `attendance_app`, create databases or MySQL

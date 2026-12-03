@@ -9,10 +9,15 @@
 
 ## OrgSphere Project
 
+Git is the official and mandatory version-control workflow for every
+authorized project change. Inspect the repository state before work, protect
+unrelated changes, review and validate the complete task diff, and push only
+when the configured upstream is safe to update. Follow the
+[Git workflow](docs/development/GIT_WORKFLOW.md).
+
 OrgSphere development rules and phase status are documented in:
 
 - [Development rules](docs/project/DEVELOPMENT_RULES.md)
-- [Git workflow](docs/development/GIT_WORKFLOW.md)
 - [Project roadmap](docs/project/PHASE_ROADMAP.md)
 
 ## About Laravel

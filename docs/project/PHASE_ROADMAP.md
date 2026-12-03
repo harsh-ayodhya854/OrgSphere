@@ -40,10 +40,15 @@ architecture is approved or implementation is authorized.
 
 ## Mandatory implementation gate
 
-- Git-based version control: **APPROVED WORKFLOW**
-- Separate local OrgSphere project backup: **NOT A MANDATORY PHASE GATE**
+- Git-based version control: **OFFICIAL AND MANDATORY WORKFLOW**; see
+  [`../development/GIT_WORKFLOW.md`](../development/GIT_WORKFLOW.md)
+- Separate local OrgSphere source-code backup workflow: **DISCONTINUED**
 - Owner architecture review: **PENDING**
 - Mandatory technical decisions: **OPEN OR AWAITING OWNER APPROVAL**
+- Central vs Tenant authentication guard/session separation: **PENDING OWNER
+  DECISION**
+- MySQL users and privileges: **DEFERRED pending a separately approved
+  least-privilege plan**
 - Developer WebAuthn Passkey policy: **OWNER APPROVED**
 - Phase 2 implementation: **NOT AUTHORIZED**
 

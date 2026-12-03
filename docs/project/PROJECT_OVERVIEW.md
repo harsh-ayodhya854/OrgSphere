@@ -25,15 +25,22 @@ database user, or migrations have been created.
 
 ## Current architecture status
 
-Phase 1 architecture planning is complete with open decisions. Phase 1.1 is
-the current reconciliation and technical decision planning phase.
+Phase 1 architecture planning and Phases 1.1, 1.2, 1.3, and 1.3.1
+documentation execution are complete. Owner review and unresolved architecture
+decisions remain pending.
 
 The proposed Central Platform DB plus one Tenant DB per organization baseline
 requires owner review. Database topology, authorization, authentication,
 provisioning and session marker ownership are documentation topics, not
 implemented features.
 
-The local OrgSphere project copy and its verification are recorded in
-[`ORGSPHERE_LOCAL_BACKUP_REPORT.md`](./ORGSPHERE_LOCAL_BACKUP_REPORT.md). A
-separate local-device project copy is not a mandatory development phase gate.
-Phase 2 is not authorized.
+Git is the official and mandatory version-control mechanism for authorized
+project changes; follow
+[`../development/GIT_WORKFLOW.md`](../development/GIT_WORKFLOW.md). The former
+separate local OrgSphere source-code backup workflow has been discontinued;
+its historical record is in
+[`ORGSPHERE_LOCAL_BACKUP_REPORT.md`](./ORGSPHERE_LOCAL_BACKUP_REPORT.md).
+Database and production recovery requirements remain in effect. The Developer
+WebAuthn Passkey policy is owner-approved; Central/Tenant guard and session
+separation and other open architecture decisions remain pending. Phase 2 is
+not authorized.

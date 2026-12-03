@@ -11,9 +11,14 @@ The canonical detailed roadmap is
 - Phase 1.2: documentation execution completed; owner review pending
 - Phase 1.3: documentation execution completed; owner review pending
 - Phase 1.3.1: documentation correction completed; owner review pending
-- Git-based version control: approved project workflow
-- Separate local OrgSphere project backup: not a mandatory phase gate
+- Git-based version control: official and mandatory project workflow; see
+  [`../development/GIT_WORKFLOW.md`](../development/GIT_WORKFLOW.md)
+- Separate local OrgSphere source-code backup workflow: discontinued
 - Architecture owner approval: pending
+- Central vs Tenant authentication guard/session separation: pending owner
+  decision
+- MySQL users and privileges: deferred pending a separately approved
+  least-privilege plan
 - Developer WebAuthn Passkey policy: owner approved
 - Phase 2: not authorized
 

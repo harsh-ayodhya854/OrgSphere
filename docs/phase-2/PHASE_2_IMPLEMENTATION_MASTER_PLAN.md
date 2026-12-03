@@ -59,6 +59,29 @@ or replace its phases.
   configuration.
 - Changes to the canonical architecture decisions or phase roadmap.
 
+## Phase 2 scope confirmation
+
+Canonical Phase 2 is **Central Platform Database Foundation only**. WP2.1-WP2.3
+plan Central persistence, Central schema, and its exit review. They do not
+authorize the separate implementation areas below:
+
+| Future area | Canonical phase | Boundary |
+|---|---:|---|
+| Tenant Database foundation and tenant provisioning | Phase 4 | One Tenant DB per organization; separately authorized and operationally gated |
+| Central authentication and WebAuthn implementation | Phase 3 | Central identity only; approved passkey policy does not authorize implementation |
+| Tenant authentication and RBAC | Phase 5 | Tenant identities and permissions only after validated tenant context |
+| Developer Console | Phase 6 | Requires central authentication, Super Admin, separate capability, and audit |
+| Organization and branch management | Phase 7 | Tenant-scoped organization data |
+| Session management | Phase 8 | Tenant-scoped lifecycle and activation rules |
+| Attendance | Phase 9 | First business module, only after its identity, organization, employee, and session dependencies |
+| Other future business modules and reporting | Phase 10 | Individually scoped and separately approved |
+
+Phase 2 may establish approved Central schema structures needed by later work,
+but it does not activate authentication, WebAuthn, tenant connections,
+provisioning, or business features. Every future phase requires its own
+explicit owner authorization; no Phase 2 approval automatically authorizes a
+later phase.
+
 ## Gate G0 - Authorization and readiness
 
 **Objective:** Establish that a narrowly scoped implementation task can begin

@@ -112,11 +112,18 @@ local work and report the exact blocker for owner direction.
 - Keep source-code version control separate from database backup, retention,
   and disaster recovery.
 
-## Current planning-task checkpoint
+## Phase 2 planning-task checkpoint
 
-At the start of this planning task, `main` was clean and synchronized with
-`origin/main` at `0e74adf625bbeb2752a35d62e5de3e4db14c0712`. Only the seven
-planning documents under `docs/phase-2/` are authorized for this deliverable.
-No application/configuration/database change is in scope. Final commit and
-push evidence is reported after validation; this document does not claim a
-push before it is verified.
+At the start of the original Phase 2 planning task, `main` was clean and
+synchronized with `origin/main` at `0e74adf625bbeb2752a35d62e5de3e4db14c0712`.
+The seven planning documents were committed as
+`593ff08ed1ea021e4302188162022d6fecfb7fa1`
+(`docs: add Phase 2 implementation planning and readiness package`). A live
+`git ls-remote origin refs/heads/main` check verified that exact hash on
+`origin/main`; the branch was clean and synchronized after the push.
+
+For the documentation-correction task, only relevant project documents and
+the finalization report are in scope. No application, configuration, or
+database change is authorized. The correction commit and push verification
+will be recorded in the required finalization report after the correction
+commit is verified.

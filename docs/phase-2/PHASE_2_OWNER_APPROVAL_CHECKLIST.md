@@ -76,9 +76,16 @@ scope; no tenant, account, or production operation is thereby authorized.
 
 - [ ] Review the responsibility matrix in the
   [Database Implementation Plan](./PHASE_2_DATABASE_IMPLEMENTATION_PLAN.md).
-- [ ] Approve concrete SQL for database/server version, host restrictions,
-  account names, target databases, TLS, exact object-level grants, role
-  membership, rotation, revocation, and audit.
+- [ ] Prepare a detailed least-privilege SQL plan that defines each account's
+  responsibility.
+- [ ] Document each required privilege individually, including prohibited
+  privileges and any justified exception.
+- [ ] Specify database scope and access boundaries for every account,
+  including host restrictions, target databases, and TLS.
+- [ ] Review security implications, credential separation, rotation,
+  revocation, and audit for the concrete plan.
+- [ ] Explicitly approve the concrete operational plan before any MySQL account
+  or privilege operation.
 - [ ] Approve each account-creation/grant operation explicitly and identify
   operator, environment, time window, and rollback/recovery.
 - [ ] Confirm the plan keeps Database Provisioning, Central Registry, Tenant
@@ -174,19 +181,16 @@ evidence and independent security/release review are complete.
 - Phase 3 or later solely because planning documents or Phase 2 work are
   complete.
 
-## Documentation discrepancies for owner/custodian review
+## Documentation corrections completed
 
 - The [Developer Passkey Owner Approval Report](../project/DEVELOPER_PASSKEY_OWNER_APPROVAL_REPORT.md)
-  uses “permanent roles” for Developer, Organization Admin, and Employee,
-  contrary to the current approved permanent-role names
-  `super_admin`, `admin`, and `employee`. Recommended resolution: clarify
-  product-facing identities versus authorization roles in a separately
-  reviewed wording correction. No decision is changed here.
+  now distinguishes permanent authorization roles from product-facing
+  identity groups and states the Developer capability boundary.
 - The [Database Least-Privilege Proposal](../architecture/DATABASE_LEAST_PRIVILEGE_PROPOSAL.md)
-  has one sentence that could imply owner approval of its architecture also
-  permits account creation. The current TDR requires a concrete SQL plan and
-  explicit operational approval. Recommended resolution: clarify the sentence
-  in a separate documentation review. No database operation is authorized here.
+  and [Technical Decision Register](../architecture/TECHNICAL_DECISION_REGISTER.md)
+  now state that architecture approval does not authorize operational MySQL
+  account or privilege changes and enumerate the required detailed-plan and
+  explicit owner-approval gates.
 - Historical Phase 1 reports retain their original approval snapshots.
   Preserve them; use the current register and current roadmaps for present
   status.

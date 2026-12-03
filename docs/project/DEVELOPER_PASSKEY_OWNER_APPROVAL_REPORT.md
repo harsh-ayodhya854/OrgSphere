@@ -55,7 +55,15 @@ The relevant documents consistently state:
 - WebAuthn Relying Party ID and allowed-origin validation is required.
 - Password-only and SMS-only fallback are not equivalent alternatives.
 - The policy applies only to the platform-level Developer identity.
-- The permanent roles remain Developer, Organization Admin and Employee.
+- The permanent authorization roles are `super_admin`, `admin`, and
+  `employee`. Developer, Organization Admin, and Employee are product-facing
+  identity groups, not three permanent authorization roles. Developer is one
+  personal central identity with `super_admin` and the separate
+  `platform.developer_console.access` capability; it is not duplicated across
+  organizations or branches. Organization Admin and Employee identities are
+  tenant-scoped, with permanent roles `admin` and `employee`, respectively.
+  Developer Console capability alone does not grant Super Admin authority, and
+  a Super Admin without that capability retains normal Super Admin authority.
 
 ## Remaining Implementation Considerations
 

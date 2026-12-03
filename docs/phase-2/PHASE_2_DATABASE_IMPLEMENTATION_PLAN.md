@@ -42,8 +42,11 @@ Before any authorized database work:
 2. Identify the Central DB server/version/charset/collation and tenant topology.
 3. Verify a disposable isolated test target; prove no production/valuable-data
    target is selected.
-4. Approve migration/runtime/provisioning account scopes and the exact SQL
-   plan separately from the architecture baseline.
+4. Prepare and obtain explicit owner approval for a detailed least-privilege
+   SQL plan, separately from the architecture baseline. It must define each
+   account's responsibility, list required privileges individually, specify
+   database scope and access boundaries, and include security implications
+   reviewed for the concrete target.
 5. Approve credential/key custody, backup, restore, retention and failure
    runbook for the target.
 6. Define connection TLS, hosts, database naming, network restrictions, limits,
@@ -178,10 +181,20 @@ documented justification, exact grant, and explicit operational approval.
 
 ### Least-privilege approval gate
 
-The architecture responsibility matrix is owner-approved. A separate concrete
-least-privilege SQL plan and explicit operational approval remain mandatory
-before any MySQL user, password, grant, privilege change, or database operation.
-This plan does not contain executable `CREATE USER`, `GRANT`, or `REVOKE`
+Architecture-level approval does not authorize operational MySQL account or
+privilege changes. Before any MySQL user, password, grant, privilege change, or
+account operation:
+
+1. Prepare a detailed least-privilege SQL plan.
+2. Define each database account's responsibility.
+3. Document each required privilege individually.
+4. Specify database scope and access boundaries.
+5. Review the security implications.
+6. Obtain the owner's explicit approval of the concrete operational plan.
+
+Credential generation, account creation, and grant execution remain separately
+gated. The responsibility matrix is not executable SQL and does not authorize
+an operation. This plan contains no `CREATE USER`, `GRANT`, or `REVOKE`
 commands.
 
 ## Backup, restore, and data recovery

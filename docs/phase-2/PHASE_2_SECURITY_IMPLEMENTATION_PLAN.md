@@ -130,16 +130,15 @@ The full matrix is in the [Testing and Quality Plan](./PHASE_2_TESTING_AND_QUALI
 Any failed boundary test blocks acceptance; do not waive a security failure
 without an explicit owner-reviewed risk decision and compensating controls.
 
-## Security discrepancy requiring documentation clarification
+## Role terminology consistency
 
 The [Developer Passkey Owner Approval Report](../project/DEVELOPER_PASSKEY_OWNER_APPROVAL_REPORT.md)
-calls Developer, Organization Admin, and Employee the “permanent roles,” while
-the current authorization architecture specifies `super_admin`, `admin`, and
-`employee`, with Developer as an identity/capability. This can lead to
-inconsistent role schema and authorization tests. The
-[Readiness Assessment](./PHASE_2_READINESS_ASSESSMENT.md) records the exact
-conflict and recommends a separately reviewed wording correction. This plan
-does not edit the approved report or alter the role decision.
+has been clarified to distinguish product-facing identity groups from the
+permanent authorization roles `super_admin`, `admin`, and `employee`. Developer
+is one personal central identity with the separate
+`platform.developer_console.access` capability; Organization Admin and
+Employee identities remain tenant-scoped. The correction preserves the
+approved Passkey policy and does not alter the role decision.
 
 ## Owner gates
 

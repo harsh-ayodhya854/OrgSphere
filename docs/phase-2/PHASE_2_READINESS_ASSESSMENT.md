@@ -125,35 +125,33 @@ tooling, and production targets retain their separate gates.
 No item is marked ready merely because a design document exists or a server
 process is running.
 
-## Documentation conflicts and recommended resolutions
+## Documentation wording corrections and consistency
 
-These findings are recorded without changing the existing approved or
-historical documents.
+The previously identified wording conflicts have been corrected in this pass.
+The approved architecture and historical status snapshots remain unchanged.
 
-1. **Permanent role wording:** The
+1. **Permanent role wording - corrected:** The
    [Developer Passkey Owner Approval Report](../project/DEVELOPER_PASSKEY_OWNER_APPROVAL_REPORT.md)
-   states that the permanent roles remain “Developer, Organization Admin and
-   Employee.” The
+   now distinguishes product-facing identity groups from permanent
+   authorization roles. The
    [Authorization and RBAC Architecture](../architecture/AUTHORIZATION_AND_RBAC_ARCHITECTURE.md),
    [Technical Decision Register](../architecture/TECHNICAL_DECISION_REGISTER.md),
    and current [README](../../README.md) define the permanent authorization
    roles as `super_admin`, `admin`, and `employee`; Developer is a central
    identity with a separate Console capability. **Impact:** role schema,
    permission checks, and implementation tests could confuse product-facing
-   identities with authorization roles. **Recommendation:** in a separately
-   reviewed documentation correction, clarify the report's wording to
-   distinguish access groups from permanent roles; do not add a Developer
-   role.
-2. **Least-privilege approval gate wording:** The
+   identities with authorization roles. **Resolution:** the report now states
+   the correct permanent roles and Developer identity/capability boundary.
+2. **Least-privilege approval gate wording - corrected:** The
    [Database Least-Privilege Proposal](../architecture/DATABASE_LEAST_PRIVILEGE_PROPOSAL.md)
-   says both that the architecture is owner-approved and that no MySQL account
-   or grant may be created until “the owner approves this proposal.” The
+   now explicitly states that architecture approval does not authorize
+   operational MySQL account or privilege changes. The
    [Technical Decision Register](../architecture/TECHNICAL_DECISION_REGISTER.md)
    and canonical roadmap more precisely require a **separate concrete SQL
    plan and explicit operational approval**. **Impact:** the broad phrase
    could be misread as permission to create accounts after architecture
-   approval. **Recommendation:** clarify that sentence in a separately
-   reviewed documentation correction; no account or grant is authorized here.
+   approval. **Resolution:** the detailed plan contents and separate owner
+   approval are explicit; no account or grant is authorized here.
 3. **Historical status snapshots:** Earlier Phase 1 completion reports retain
    “pending” approval snapshots. Current roadmap and decision-register
    documents identify those as historical. **Impact:** low if reports are read

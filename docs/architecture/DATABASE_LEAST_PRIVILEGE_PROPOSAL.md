@@ -1,9 +1,13 @@
 # Database Least-Privilege Proposal
 
 The least-privilege responsibility architecture is owner-approved as of
-2026-12-03. No database account, password or privilege is created by that
-approval. A separate concrete SQL plan and explicit operational authorization
-are required before any MySQL change.
+2026-12-03. Architecture-level approval does not authorize operational MySQL
+account or privilege changes. Before any MySQL user, account, password, grant,
+or privilege operation, a detailed least-privilege SQL plan must be prepared
+and explicitly approved by the owner. It must define each account's
+responsibility, document required privileges individually, specify database
+scope and access boundaries, and include a security review. Credential
+generation, account creation, and grant execution remain separately gated.
 
 ## Responsibility Matrix
 
@@ -157,7 +161,9 @@ separate operations.
 - Database names and credentials are not exposed in logs or monitoring output.
 - Account naming, hosts, TLS, grants and rotation remain owner-approved future
   implementation decisions.
-- No MySQL account or grant may be created until the owner approves this proposal.
+- Architecture approval of this proposal does not authorize account creation
+  or grant execution. The detailed SQL plan and explicit operational approval
+  described above are mandatory before any MySQL account or privilege change.
 
 ## Provisioning and Central Registry Credential Separation
 

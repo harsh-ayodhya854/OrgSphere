@@ -118,7 +118,7 @@ credential generation, infrastructure configuration or production rollout.
 - **Reason:** Separation contains credential misuse and makes provisioning and runtime responsibilities auditable.
 - **Implementation impact:** Account bootstrap, grants, connection metadata and rotation scripts.
 - **Required tests:** Negative cross-tenant access, denied DDL for runtime users, migration success and backup restore in approved rehearsal.
-- **Approval requirement:** The privilege architecture is owner-approved. A separate least-privilege SQL plan and explicit operational approval are mandatory before any MySQL user, password or grant is created or changed.
+- **Approval requirement:** The privilege architecture is owner-approved; that approval does not authorize operational MySQL account or privilege changes. Before any MySQL user, password, grant or privilege operation, the owner must explicitly approve a detailed least-privilege SQL plan that defines each account's responsibility, documents each required privilege, specifies database scope and access boundaries, and includes a security review. Credential generation, account creation and grant execution remain separately gated.
 - **Dependencies:** Credential encryption, provisioning and migration orchestration.
 
 ## TDR-006 - Domain and Organization Verification

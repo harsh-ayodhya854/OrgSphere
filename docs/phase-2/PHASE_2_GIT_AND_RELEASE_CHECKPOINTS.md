@@ -123,7 +123,11 @@ The seven planning documents were committed as
 `origin/main`; the branch was clean and synchronized after the push.
 
 For the documentation-correction task, only relevant project documents and
-the finalization report are in scope. No application, configuration, or
-database change is authorized. The correction commit and push verification
-will be recorded in the required finalization report after the correction
-commit is verified.
+the [finalization report](./PHASE_2_DOCUMENTATION_FINALIZATION_REPORT.md) were
+in scope. No application, configuration, or database change was authorized.
+The nine correction documents were committed as
+`b994ed42f2c08529cd48bf66b8153939531447e3`
+(`docs: finalize Phase 2 planning documentation`). A live pre-push check
+confirmed the expected base, the normal push succeeded, and a live
+`git ls-remote origin refs/heads/main` check verified that exact commit on the
+remote. The branch was synchronized after the push.

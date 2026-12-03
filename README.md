@@ -49,17 +49,19 @@ is documented direction, not implemented application functionality.
 
 - The product-facing access groups are Developer, Organization Admin, and
   Employee. In the authorization model, the permanent roles are `super_admin`,
-  `admin`, and `employee`; the Developer is a designated central identity,
-  not an additional permanent role.
-- **Developer:** A designated central platform identity. Developer Console
-  access is a capability/interface, not a role. The identity has central
-  `super_admin` authorization; access to tenant business data also requires
-  server-validated tenant context.
-- **Organization Admin:** An organization-scoped administrator operating within
-  the tenant environment. An Owner is an ownership designation, not another
-  permanent role.
-- **Employee:** A tenant identity whose access is limited by assigned
-  authorization, organization scope, and applicable branch/resource rules.
+  `admin`, and `employee`; Developer is a designated central identity, not an
+  additional permanent role.
+- **Developer:** A designated central platform identity with the permanent
+  `super_admin` role. Developer Console access is a separate
+  capability/interface, not a role. Central Super Admin authority remains
+  distinct from tenant business-data access, which additionally requires
+  server-validated tenant context and applicable authorization.
+- **Organization Admin:** An organization-scoped identity with the permanent
+  `admin` role. An Owner is an ownership designation, not another permanent
+  role.
+- **Employee:** An organization-scoped identity with the permanent `employee`
+  role. Access is controlled by assigned permissions, organization scope, and
+  applicable branch/resource rules.
 
 Tenant custom roles and permissions do not grant platform privileges. See the
 [Authorization and RBAC architecture](docs/architecture/AUTHORIZATION_AND_RBAC_ARCHITECTURE.md)
@@ -70,6 +72,8 @@ for the approved access principles.
 - The repository contains a fresh Laravel project foundation.
 - Phase 1 architecture planning and related documentation phases are complete;
   owner review and some architecture decisions remain pending.
+- Central vs Tenant authentication guard and session separation remains
+  pending owner decision.
 - Git workflow adoption is complete. Git is the official and mandatory
   version-control workflow for authorized project changes.
 - The application remains a foundation; Attendance Management, central and

@@ -1,71 +1,195 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# OrgSphere
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Organization Management Platform**
 
-## OrgSphere Project
+### One platform. Multiple organizations. Multiple business modules.
 
-Git is the official and mandatory version-control workflow for every
-authorized project change. Inspect the repository state before work, protect
-unrelated changes, review and validate the complete task diff, and push only
-when the configured upstream is safe to update. Follow the
-[Git workflow](docs/development/GIT_WORKFLOW.md).
+OrgSphere is designed to help manage multiple organizations through a
+centralized platform architecture and organization-specific tenant
+environments. Its modular direction is intended to support business modules
+that organizations can use as the platform evolves.
 
-OrgSphere development rules and phase status are documented in:
+## Project Overview
 
-- [Development rules](docs/project/DEVELOPMENT_RULES.md)
-- [Project roadmap](docs/project/PHASE_ROADMAP.md)
+Attendance Management is the initial implementation focus, not a feature set
+that is already available. Future roadmap possibilities include:
 
-## About Laravel
+- Leave Management
+- Payroll
+- Expenses and Finance
+- Recruitment
+- Performance Management
+- Projects and Tasks
+- Asset Management
+- Reports and Analytics
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+These are planned possibilities. They are not represented as implemented
+modules.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Core Architecture Overview
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+The approved architectural direction is:
 
-## Learning Laravel
+1. A Central Platform Database holds platform-level responsibilities.
+2. Each organization has a separate tenant database.
+3. All branches belonging to one organization share that organization's tenant
+   database.
+4. Automatic provisioning of an organization's tenant database is the
+   approved direction.
+5. Central platform responsibilities and tenant organization responsibilities
+   remain logically separated.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Central responsibilities include platform identity, organization registry,
+tenant database registry, provisioning status, and platform-level audit and
+monitoring. Tenant responsibilities include organization users, branches,
+employees, and business-module data. The database and provisioning architecture
+is documented direction, not implemented application functionality.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Roles and Access
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- The product-facing access groups are Developer, Organization Admin, and
+  Employee. In the authorization model, the permanent roles are `super_admin`,
+  `admin`, and `employee`; the Developer is a designated central identity,
+  not an additional permanent role.
+- **Developer:** A designated central platform identity. Developer Console
+  access is a capability/interface, not a role. The identity has central
+  `super_admin` authorization; access to tenant business data also requires
+  server-validated tenant context.
+- **Organization Admin:** An organization-scoped administrator operating within
+  the tenant environment. An Owner is an ownership designation, not another
+  permanent role.
+- **Employee:** A tenant identity whose access is limited by assigned
+  authorization, organization scope, and applicable branch/resource rules.
 
-## Agentic Development
+Tenant custom roles and permissions do not grant platform privileges. See the
+[Authorization and RBAC architecture](docs/architecture/AUTHORIZATION_AND_RBAC_ARCHITECTURE.md)
+for the approved access principles.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Current Development Status
 
-```bash
-composer require laravel/boost --dev
+- The repository contains a fresh Laravel project foundation.
+- Phase 1 architecture planning and related documentation phases are complete;
+  owner review and some architecture decisions remain pending.
+- Git workflow adoption is complete. Git is the official and mandatory
+  version-control workflow for authorized project changes.
+- The application remains a foundation; Attendance Management, central and
+  tenant databases, tenant provisioning, and OrgSphere authentication are not
+  implemented.
+- Attendance implementation and Phase 2 are not authorized merely because
+  documentation is complete. Future phases require explicit owner approval.
 
-php artisan boost:install
+See the [project roadmap](docs/project/PHASE_ROADMAP.md) and
+[Git workflow migration report](docs/project/GIT_WORKFLOW_MIGRATION_REPORT.md).
+
+## Technology Stack
+
+Versions below are read from the project manifests and lockfiles:
+
+| Technology | Verified project version / status |
+| --- | --- |
+| PHP | `^8.3` requirement in `composer.json` |
+| Laravel Framework | `v13.44.1` locked in `composer.lock` (`^13.0` requirement) |
+| Laravel Tinker | `v3.2.0` locked in `composer.lock` |
+| PHPUnit | `12.5.45` locked development dependency |
+| Vite | `7.3.8` locked in `package-lock.json` |
+| Tailwind CSS | `4.3.5` locked in `package-lock.json` |
+| Axios | `1.21.1` locked in `package-lock.json` |
+| Laravel Vite plugin | `2.1.0` locked in `package-lock.json` |
+| Database | MySQL is configured; no OrgSphere database or user is provisioned |
+
+The project files do not pin Node.js or npm versions. The
+[environment setup record](docs/project/ENVIRONMENT_SETUP.md) contains a dated
+local tool-version snapshot. Laravel's official
+[documentation](https://laravel.com/docs) is a framework reference, not a
+statement that OrgSphere features are implemented.
+
+The lockfiles describe dependency versions, not completed product
+functionality. Central/tenant persistence, automatic provisioning,
+authentication, and business modules remain future implementation work.
+
+## Project Documentation
+
+- [Git workflow](docs/development/GIT_WORKFLOW.md) — required source-control
+  workflow for authorized changes.
+- [Development rules](docs/project/DEVELOPMENT_RULES.md) — scope and approval
+  boundaries.
+- [Project overview](docs/project/PROJECT_OVERVIEW.md) — current project
+  context.
+- [Phase roadmap](docs/project/PHASE_ROADMAP.md) — phase and approval status.
+- [Implementation phase roadmap](docs/project/IMPLEMENTATION_PHASE_ROADMAP.md)
+  — project-level implementation gates.
+- [Product vision](docs/architecture/ORGSPHERE_PRODUCT_VISION.md) — product
+  scope and future module direction.
+- [Architecture overview](docs/architecture/ORGSPHERE_ARCHITECTURE_OVERVIEW.md)
+  — architecture planning boundaries.
+- [Multi-tenant database architecture](docs/architecture/MULTI_TENANT_DATABASE_ARCHITECTURE.md)
+  — central and tenant database responsibilities.
+- [Organization provisioning architecture](docs/architecture/ORGANIZATION_PROVISIONING_ARCHITECTURE.md)
+  — planned provisioning direction.
+- [Authorization and RBAC architecture](docs/architecture/AUTHORIZATION_AND_RBAC_ARCHITECTURE.md)
+  — approved role and access principles.
+- [Technical Decision Register](docs/architecture/TECHNICAL_DECISION_REGISTER.md)
+  — approved, deferred, and pending decisions.
+- [Architecture implementation roadmap](docs/architecture/IMPLEMENTATION_PHASE_ROADMAP.md)
+  — future phases; not an implementation authorization.
+
+## Local Development Setup
+
+Use a PHP version satisfying the project's `^8.3` requirement and Composer.
+Node.js and npm are needed for the frontend toolchain; the repository does not
+pin their versions.
+
+From the project directory, prepare a local environment without overwriting an
+existing `.env` file:
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+composer install
+php artisan key:generate
+npm ci
+npm run build
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+For frontend hot reload, skip the one-time build command and run `npm run dev`
+in a separate terminal while `php artisan serve` is running.
 
-## Contributing
+The sample environment points to a local MySQL database named `orgsphere`, but
+no OrgSphere database, MySQL user, or tenant database is currently provisioned.
+Configure `.env` only for an explicitly available and approved local database.
+Do not create MySQL users or grants as part of this setup. Do not run
+`php artisan migrate` or tenant provisioning: a database setup and migration
+plan requires future approval. The existing foundation can serve its default
+routes without an OrgSphere database.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Git Workflow
 
-## Code of Conduct
+Git is the official and mandatory version-control system for every authorized
+project change:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+1. Check Git status before starting a task.
+2. Protect existing user changes and unrelated work.
+3. Run relevant verification and review the complete diff.
+4. Stage only files authorized for the current task.
+5. Create a meaningful commit.
+6. Push to the configured remote and current branch when safe.
+7. Verify that the push succeeded.
+8. Never force-push or commit `.env` files, credentials, or other secrets.
 
-## Security Vulnerabilities
+Follow the complete [Git workflow](docs/development/GIT_WORKFLOW.md). Git
+version control is separate from database backups and operational disaster
+recovery; those requirements remain in effect.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Security and Reporting
+
+Direct internal security concerns to the project owner through the approved
+project communication process. This repository does not designate a public
+security contact email or vulnerability-reporting URL.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+No `LICENSE` file is present, so this README does not claim an OrgSphere
+open-source license. Although `composer.json` currently contains an `MIT`
+package metadata value, the project license is not yet confirmed by a
+repository license text or owner decision. Confirm licensing before
+redistribution.

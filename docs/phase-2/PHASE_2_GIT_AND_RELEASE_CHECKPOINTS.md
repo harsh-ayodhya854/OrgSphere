@@ -1,0 +1,122 @@
+# OrgSphere Phase 2 Git and Release Checkpoints
+
+## Status and governing workflow
+
+Git is the official and mandatory version-control system. Every authorized
+change must be tracked and reviewed through Git. This is a future implementation
+checkpoint plan; it does not authorize code, database, or release work.
+
+Follow [GIT_WORKFLOW.md](../development/GIT_WORKFLOW.md) and the
+[Development Rules](../project/DEVELOPMENT_RULES.md). Preserve unrelated
+changes. Never use reset, clean, restore, force push, unapproved rebase, or
+unapproved amend. Never commit `.env`, passwords, keys, credentials, private
+data, generated dependencies, or unrelated files.
+
+## Before each authorized task
+
+From the repository root, record:
+
+```powershell
+git status --short --branch
+git branch --show-current
+git remote -v
+git rev-parse --abbrev-ref --symbolic-full-name '@{u}'
+git rev-list --left-right --count 'HEAD...@{upstream}'
+git --no-pager log -5 --oneline --decorate
+git diff --stat
+git diff --cached --stat
+git ls-files --others --exclude-standard
+```
+
+Confirm the intended branch/upstream and current remote head before pushing.
+Identify staged, unstaged, untracked, ignored-secret and generated files. If
+there is unrelated work, leave it untouched and limit the task to authorized
+files; if safe isolation is not possible, stop and ask.
+
+## Commit boundaries
+
+Keep commits small, coherent, and reviewable. Suggested boundaries are:
+
+| Checkpoint | Expected scope | Required evidence |
+|---|---|---|
+| C0 - Authorization | Approved scope, baseline, preflight | Owner approval and clean scope inventory |
+| C1 - Central schema | Central configuration/migrations/tests only | Migration and constraint tests; no tenant DB impact |
+| C2 - Central identity/auth | Central guard, passkey, recovery and tests | Security review and Central/Tenant denial tests |
+| C3 - Provisioning | State machine, credential adapters, tenant migrations | Idempotency, failure, privilege and isolation tests |
+| C4 - Tenant auth/RBAC | Tenant guards, permissions and policies | Cache, branch/resource and cross-tenant tests |
+| C5 - Organization/sessions | Tenant data and lifecycle | Concurrency, history and scope tests |
+| C6 - Attendance | First business module | Punch, correction, audit, session and isolation evidence |
+| C7 - Release/operations | Authorized deployment/runbooks only | Security, backup/restore, performance and owner acceptance |
+
+These are planning boundaries, not a required commit count. A change crossing a
+security or database boundary should remain separately reviewable where
+practical. Do not commit failing or unreviewed migration artifacts.
+
+## Per-change review and stage
+
+Run the smallest relevant tests, then inspect the complete change:
+
+```powershell
+git diff --check
+git diff
+git diff --cached
+git status --short
+```
+
+Stage explicit authorized paths only, for example:
+
+```powershell
+git add app/Platform/AuthorizedPath.php tests/Feature/AuthorizedTest.php
+git diff --cached --name-only
+git diff --cached --check
+git diff --cached
+git status --short
+```
+
+Before commit, confirm the staged list contains only the approved task scope
+and no `.env`, credentials, keys, dependencies, generated builds, or unrelated
+files. Use a meaningful message such as
+`feat(tenant): validate tenant context before database access`.
+
+## Push and verify
+
+Push only to the configured remote and the current approved branch when the
+branch has the expected upstream, no divergence, and the remote contains the
+expected base:
+
+```powershell
+git push origin <current-branch>
+git ls-remote origin refs/heads/<current-branch>
+git rev-parse HEAD
+git status --short --branch
+git rev-list --left-right --count 'HEAD...@{upstream}'
+```
+
+Verify the remote branch hash equals the intended commit, the working tree is
+understood, and the branch is synchronized. If push is rejected, authentication
+fails, upstream is missing, or remote/local histories diverge: do not force
+push, rebase, reset, amend, or change remote/branch configuration. Preserve
+local work and report the exact blocker for owner direction.
+
+## Database and release safeguards
+
+- A Git commit does not approve database operations, MySQL grants, credentials,
+  deployment, or production rollout.
+- Schema changes require approved migrations, test evidence, a verified
+  target-specific backup/recovery path, and their own explicit operational
+  authorization.
+- Prefer forward migrations and corrective commits. Do not assume a Git revert
+  reverses a database migration or restores data.
+- Release acceptance requires tests, security review, owner approval, backup/
+  restore evidence, versioned artifacts, runbooks, and a tested recovery plan.
+- Keep source-code version control separate from database backup, retention,
+  and disaster recovery.
+
+## Current planning-task checkpoint
+
+At the start of this planning task, `main` was clean and synchronized with
+`origin/main` at `0e74adf625bbeb2752a35d62e5de3e4db14c0712`. Only the seven
+planning documents under `docs/phase-2/` are authorized for this deliverable.
+No application/configuration/database change is in scope. Final commit and
+push evidence is reported after validation; this document does not claim a
+push before it is verified.

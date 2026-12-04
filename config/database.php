@@ -1,7 +1,22 @@
 <?php
 
 use Illuminate\Support\Str;
-use Pdo\Mysql;
+
+$mysqlTlsOptions = [];
+
+if (extension_loaded('pdo_mysql')) {
+    $sslCaAttribute = defined('Pdo\Mysql::ATTR_SSL_CA')
+        ? constant('Pdo\Mysql::ATTR_SSL_CA')
+        : PDO::MYSQL_ATTR_SSL_CA;
+    $sslVerificationAttribute = defined('Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT')
+        ? constant('Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT')
+        : PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT;
+
+    $mysqlTlsOptions = array_filter([
+        $sslCaAttribute => env('MYSQL_ATTR_SSL_CA'),
+        $sslVerificationAttribute => filter_var(env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT', true), FILTER_VALIDATE_BOOL),
+    ], static fn ($value) => $value !== null);
+}
 
 return [
 
@@ -17,7 +32,7 @@ return [
     |
     */
 
-    'default' => env('DB_CONNECTION', 'mysql'),
+    'default' => env('DB_CONNECTION', 'central'),
 
     /*
     |--------------------------------------------------------------------------
@@ -44,6 +59,46 @@ return [
             'transaction_mode' => 'DEFERRED',
         ],
 
+        'central' => [
+            'driver' => 'mysql',
+            'url' => env('DB_URL'),
+            'host' => env('DB_HOST', '127.0.0.1'),
+            'port' => env('DB_PORT', '3306'),
+            'database' => env('DB_DATABASE', 'orgsphere'),
+            'username' => env('DB_USERNAME', 'orgsphere_d1_runtime'),
+            'password' => env('DB_PASSWORD', ''),
+            'unix_socket' => env('DB_SOCKET', ''),
+            'charset' => env('DB_CHARSET', 'utf8mb4'),
+            'collation' => env('DB_COLLATION', 'utf8mb4_unicode_ci'),
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => 'InnoDB',
+            'timezone' => env('DB_TIMEZONE', '+00:00'),
+            'verify_server_cert' => filter_var(env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT', true), FILTER_VALIDATE_BOOL),
+            'options' => $mysqlTlsOptions,
+        ],
+
+        'central_migration' => [
+            'driver' => 'mysql',
+            'url' => env('CENTRAL_MIGRATION_DB_URL'),
+            'host' => env('CENTRAL_MIGRATION_DB_HOST', '127.0.0.1'),
+            'port' => env('CENTRAL_MIGRATION_DB_PORT', '3306'),
+            'database' => env('CENTRAL_MIGRATION_DB_DATABASE', 'orgsphere'),
+            'username' => env('CENTRAL_MIGRATION_DB_USERNAME', 'orgsphere_d1_migration'),
+            'password' => env('CENTRAL_MIGRATION_DB_PASSWORD', ''),
+            'unix_socket' => '',
+            'charset' => env('DB_CHARSET', 'utf8mb4'),
+            'collation' => env('DB_COLLATION', 'utf8mb4_unicode_ci'),
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => 'InnoDB',
+            'timezone' => env('DB_TIMEZONE', '+00:00'),
+            'verify_server_cert' => filter_var(env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT', true), FILTER_VALIDATE_BOOL),
+            'options' => $mysqlTlsOptions,
+        ],
+
         'mysql' => [
             'driver' => 'mysql',
             'url' => env('DB_URL'),
@@ -59,9 +114,7 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? array_filter([
-                (PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
-            ]) : [],
+            'options' => $mysqlTlsOptions,
         ],
 
         'mariadb' => [
@@ -79,9 +132,7 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? array_filter([
-                (PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
-            ]) : [],
+            'options' => $mysqlTlsOptions,
         ],
 
         'pgsql' => [
@@ -128,7 +179,7 @@ return [
     */
 
     'migrations' => [
-        'table' => 'migrations',
+        'table' => 'central_migrations',
         'update_date_on_publish' => true,
     ],
 

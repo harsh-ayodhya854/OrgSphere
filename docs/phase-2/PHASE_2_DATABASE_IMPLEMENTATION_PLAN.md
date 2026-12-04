@@ -13,7 +13,9 @@ The authoritative architecture is the
 [Multi-Tenant Database Architecture](../architecture/MULTI_TENANT_DATABASE_ARCHITECTURE.md),
 [Central Schema Design](../architecture/CENTRAL_DATABASE_SCHEMA_DESIGN.md),
 and [Tenant Schema Design](../architecture/TENANT_DATABASE_SCHEMA_DESIGN.md).
-All table names below are conceptual pending implementation review.
+The D1 Central table inventory has been implemented and reviewed in
+`D1_CENTRAL_DATABASE_IMPLEMENTATION_REPORT.md`; future tenant tables remain
+conceptual and separately gated.
 
 ## Non-negotiable database boundaries
 

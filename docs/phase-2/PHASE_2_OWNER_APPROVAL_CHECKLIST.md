@@ -201,13 +201,13 @@ Complete only when the owner authorizes a specific next task:
 
 | Field | Owner response |
 |---|---|
-| Authorized phase/sub-phase | Pending |
-| Explicit in-scope deliverables | Pending |
-| Exclusions and stop conditions | Pending |
-| Approved target environment | Pending |
-| Database/credential operations authorized (if any) | Pending |
-| Required reviewers | Pending |
-| Approval date and reference | Pending |
+| Authorized phase/sub-phase | `Owner-Authorized D1 Implementation Prompt — Phase 2 D1 Central Platform Database Foundation` |
+| Explicit in-scope deliverables | Central-only migrations, foundation services/models/tests, isolated `orgsphere` local database, the two named D1 accounts and D1 verification |
+| Exclusions and stop conditions | Tenant provisioning/databases/accounts; future auth/RBAC/WebAuthn activation; attendance; production; KMS; Developer Console activation; backup/restore accounts |
+| Approved target environment | Local isolated WAMP MySQL development server, loopback `127.0.0.1:3306`, target `orgsphere` |
+| Database/credential operations authorized (if any) | Local D1 database, baseline, the two exact `localhost` accounts and their bounded grants; no extra account or privilege |
+| Required reviewers | Owner review of implementation and Git evidence |
+| Approval date and reference | Actual task date: 2026-12-04; reference title above |
 
 Until this record and all applicable gates are explicitly completed, stop after
 planning and wait for owner review.

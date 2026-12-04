@@ -59,6 +59,16 @@ or replace its phases.
   configuration.
 - Changes to the canonical architecture decisions or phase roadmap.
 
+## D1 implementation status
+
+D1 Central Platform Database Foundation implementation is partially through
+owner review. The schema, migrations, central foundation services and tests
+have been implemented and local migration/health verification has passed.
+The exact D1 account identities and database-scoped grants are recorded in
+`D1_CENTRAL_DATABASE_IMPLEMENTATION_REPORT.md`. Tenant provisioning, tenant
+accounts, authentication, RBAC, WebAuthn activation, Attendance, production
+operations and secret/KMS integration remain deferred.
+
 ## Phase 2 scope confirmation
 
 Canonical Phase 2 is **Central Platform Database Foundation only**. WP2.1-WP2.3

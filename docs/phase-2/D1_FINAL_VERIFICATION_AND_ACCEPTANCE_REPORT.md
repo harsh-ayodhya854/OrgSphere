@@ -169,8 +169,8 @@ verification, pending owner acceptance, and deferred scope.
 
 The implementation commit is
 `36381565fc49b5fee04d426573b47ab48d2c525a`. Final verification documentation
-will be committed under the existing task-specific Git workflow and independently
-verified against `origin/main`.
+is committed and verified at
+`64761fd4f07285cddb53153fa0c2fad886dfb0c3`.
 
 ## 12. Acceptance matrix
 
@@ -190,11 +190,11 @@ verified against `origin/main`.
 | 12 | D1 tests independently rerun | Pass |
 | 13 | Full Laravel tests independently rerun | Pass |
 | 14 | Documentation reconciled | Pass |
-| 15 | Git finalization pending commit/remote verification | Pending |
+| 15 | Git commit and remote verification completed | Pass |
 
 ## 13. Final status
 
-**D1 NOT YET READY — FINAL DOCUMENTATION COMMIT AND REMOTE VERIFICATION REMAIN**
+**READY FOR OWNER ACCEPTANCE**
 
 No Phase 3 implementation, tenant provisioning, authentication, RBAC,
 Developer Console activation, WebAuthn, Attendance, or production operations

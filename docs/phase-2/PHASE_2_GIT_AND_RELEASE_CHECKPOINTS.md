@@ -141,3 +141,10 @@ of the existing Phase 2 scope. Initial repository state was `main` at
 Migrations 1-5, the baseline bootstrap state, exact D1 grants and the D1 test
 suite are recorded only after actual execution. Final commit, push and remote
 verification are pending the staged-diff review and owner-facing evidence.
+
+The local D1 migration status, 15-table inventory, runtime/migration account
+identity, TLS session, least-privilege denials and PHPUnit results have now
+been verified. Configuration now selects the `central` connection and
+explicitly preserves the local certificate-CN limitation. Remaining work is
+documentation correction review, the task-specific Git commit and remote
+verification.

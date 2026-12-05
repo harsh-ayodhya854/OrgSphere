@@ -17,6 +17,16 @@ The D1 Central table inventory has been implemented and reviewed in
 `D1_CENTRAL_DATABASE_IMPLEMENTATION_REPORT.md`; future tenant tables remain
 conceptual and separately gated.
 
+## Verified D1 execution status
+
+Migrations 1-5 are recorded as `Ran` in the local isolated `orgsphere`
+database. The two exact account identities authenticate as
+`orgsphere_d1_migration@localhost` and `orgsphere_d1_runtime@localhost`.
+Runtime UPDATE/INSERT and migration ledger operations were verified in
+transactions; prohibited runtime DDL/DELETE, database creation, and unrelated
+schema access were denied. A real disposable rollback/re-migration target
+remains a separate executable verification step.
+
 ## Non-negotiable database boundaries
 
 - One Central Platform DB.

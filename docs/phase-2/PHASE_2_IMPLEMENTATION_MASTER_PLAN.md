@@ -63,7 +63,8 @@ or replace its phases.
 
 D1 Central Platform Database Foundation implementation is partially through
 owner review. The schema, migrations, central foundation services and tests
-have been implemented and local migration/health verification has passed.
+have been implemented and local migration, privilege and test verification
+has passed.
 The exact D1 account identities and database-scoped grants are recorded in
 `D1_CENTRAL_DATABASE_IMPLEMENTATION_REPORT.md`. Tenant provisioning, tenant
 accounts, authentication, RBAC, WebAuthn activation, Attendance, production

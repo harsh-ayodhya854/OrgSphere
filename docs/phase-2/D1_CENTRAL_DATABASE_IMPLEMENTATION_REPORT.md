@@ -190,12 +190,13 @@ drops only that exact `'orgsphere_d1_migration'@'localhost'` or
 
 This section records verified D1 work:
 
-- Planned and implemented: Central configuration, the 15-table schema, models,
+- Documented and implemented: Central configuration, the 15-table schema, models,
   services, health command, bootstrap service and audit foundation.
-- Executed: migrations 1-5 against the isolated local `orgsphere` database.
+- Executed: migrations 1-5 against the isolated local `orgsphere` database
+  with `orgsphere_d1_migration@localhost`.
 - Migration status: all 5 migrations are recorded in `central_migrations`;
   migration status is `Ran` for batch 1/2 as applicable.
-- Schema: all 15 tables use InnoDB in the verified local database.
+- Schema: all 15 inventory tables are visible to the migration account.
 - Baseline: one `platform` bootstrap row exists with `uninitialized`.
 - Singleton: duplicate and invalid-FK behavior are covered by the centralized
   test suite; the actual database has no Developer designation.
@@ -210,9 +211,13 @@ This section records verified D1 work:
   disabled because the existing WAMP certificate CN does not match `127.0.0.1`.
 - Backup: an SQL backup of the pre-migration database was created locally
   outside the repository with zero pre-existing data rows.
-- Automated tests: 11 Laravel tests pass with 51 assertions.
-- Remaining: safe rollback/re-migration on the real disposable target is
-  separately testable but application rollback is not allowed while baseline
-  or application data exists.
+- Automated tests: the Central foundation suite passes 10 tests with 51
+  assertions; the full Laravel suite passes 12 tests with 53 assertions.
+- Configuration correction: `DB_CONNECTION` now selects `central` and
+  `MYSQL_ATTR_SSL_VERIFY_SERVER_CERT=false` is explicit for the documented
+  local CN mismatch; TLS encryption remains enabled.
+- Remaining blocker: safe rollback/re-migration on a real disposable target
+  is still separately executable, while application rollback is not allowed
+  while baseline or application data exists in `orgsphere`.
 
 No credentials, secret values, or database dumps belong in this report.

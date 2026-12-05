@@ -40,6 +40,22 @@ infrastructure, database, or production authorization.
 
 ## Required owner decisions and authorizations
 
+### D1 - Already authorized bounded scope
+
+- [x] Central-only schema and migration implementation within the approved D1
+  table inventory.
+- [x] Dedicated isolated local Central development database `orgsphere`.
+- [x] Developer singleton and bootstrap-state schema.
+- [x] D1 audit foundation.
+- [x] Only `orgsphere_d1_migration@localhost` and
+  `orgsphere_d1_runtime@localhost` account/grant operations.
+- [x] D1 migrations, tests and verification.
+
+Approval reference: `Owner-Authorized D1 Implementation Prompt — Phase 2 D1 Central Platform Database Foundation`.
+Tenant databases/accounts, production operations, KMS/secrets, authentication,
+RBAC, Developer Console, WebAuthn activation, Attendance, backup/restore
+accounts and all new MySQL accounts/grants remain outside this authorization.
+
 ### G0 - Specific implementation authorization
 
 - [ ] Review the master plan and readiness assessment.

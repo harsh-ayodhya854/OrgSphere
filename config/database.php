@@ -14,7 +14,7 @@ if (extension_loaded('pdo_mysql')) {
 
     $mysqlTlsOptions = array_filter([
         $sslCaAttribute => env('MYSQL_ATTR_SSL_CA'),
-        $sslVerificationAttribute => filter_var(env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT', true), FILTER_VALIDATE_BOOL),
+        $sslVerificationAttribute => filter_var(env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT', false), FILTER_VALIDATE_BOOL),
     ], static fn ($value) => $value !== null);
 }
 
@@ -75,7 +75,7 @@ return [
             'strict' => true,
             'engine' => 'InnoDB',
             'timezone' => env('DB_TIMEZONE', '+00:00'),
-            'verify_server_cert' => filter_var(env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT', true), FILTER_VALIDATE_BOOL),
+            'verify_server_cert' => filter_var(env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT', false), FILTER_VALIDATE_BOOL),
             'options' => $mysqlTlsOptions,
         ],
 
@@ -95,7 +95,7 @@ return [
             'strict' => true,
             'engine' => 'InnoDB',
             'timezone' => env('DB_TIMEZONE', '+00:00'),
-            'verify_server_cert' => filter_var(env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT', true), FILTER_VALIDATE_BOOL),
+            'verify_server_cert' => filter_var(env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT', false), FILTER_VALIDATE_BOOL),
             'options' => $mysqlTlsOptions,
         ],
 

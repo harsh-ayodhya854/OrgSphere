@@ -146,5 +146,5 @@ The local D1 migration status, 15-table inventory, runtime/migration account
 identity, TLS session, least-privilege denials and PHPUnit results have now
 been verified. Configuration now selects the `central` connection and
 explicitly preserves the local certificate-CN limitation. Remaining work is
-documentation correction review, the task-specific Git commit and remote
+documentation correction review and the finalization commit/remote
 verification.

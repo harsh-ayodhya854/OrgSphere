@@ -69,6 +69,7 @@ The exact D1 account identities and database-scoped grants are recorded in
 `D1_CENTRAL_DATABASE_IMPLEMENTATION_REPORT.md`. Tenant provisioning, tenant
 accounts, authentication, RBAC, WebAuthn activation, Attendance, production
 operations and secret/KMS integration remain deferred.
+Independent D1 verification is complete; owner acceptance remains pending.
 
 ## Phase 2 scope confirmation
 

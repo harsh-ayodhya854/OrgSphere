@@ -2,9 +2,9 @@
 
 ## Status and authorization
 
-D1 is owner-authorized as a bounded implementation scope. Work is in
-progress; completion, test, database-operation, and Git results will be added
-as they are verified. No later phase is authorized.
+D1 is owner-authorized and has been independently implemented and verified
+against the local MySQL target. Final owner acceptance remains pending. No
+later phase is authorized.
 
 The approved boundary is Central Platform Database Foundation only. This
 report does not authorize or implement tenant provisioning, authentication,
@@ -127,7 +127,7 @@ CREATE USER 'orgsphere_d1_migration'@'localhost'
 CREATE USER 'orgsphere_d1_runtime'@'localhost'
   IDENTIFIED BY '<32-byte MySQL-generated value>' REQUIRE SSL;
 
-GRANT CREATE, REFERENCES ON `orgsphere`.* TO 'orgsphere_d1_migration'@'localhost';
+GRANT CREATE, ALTER, REFERENCES ON `orgsphere`.* TO 'orgsphere_d1_migration'@'localhost';
 GRANT SELECT, INSERT, DELETE ON `orgsphere`.`central_migrations`
   TO 'orgsphere_d1_migration'@'localhost';
 
@@ -207,8 +207,11 @@ This section records verified D1 work:
   unrelated-schema access were denied.
 - Migration: CREATE in `orgsphere`, migration-ledger access and migration status
   were verified; database creation and unrelated-schema access were denied.
-- TLS: runtime TLS is active; certificate identity verification remains
-  disabled because the existing WAMP certificate CN does not match `127.0.0.1`.
+- TLS: both D1 accounts connect with TLS and
+  `TLS_AES_256_GCM_SHA384` when certificate verification is disabled. A
+  certificate-verifying connection through `127.0.0.1` currently fails because
+  the WAMP certificate CN does not match the endpoint. Identity verification
+  remains unresolved and is not production-ready.
 - Backup: an SQL backup of the pre-migration database was created locally
   outside the repository with zero pre-existing data rows.
 - Automated tests: the Central foundation suite passes 10 tests with 51
@@ -216,8 +219,10 @@ This section records verified D1 work:
 - Configuration correction: `DB_CONNECTION` now selects `central` and
   `MYSQL_ATTR_SSL_VERIFY_SERVER_CERT=false` is explicit for the documented
   local CN mismatch; TLS encryption remains enabled.
-- Remaining blocker: safe rollback/re-migration on a real disposable target
-  is still separately executable, while application rollback is not allowed
-  while baseline or application data exists in `orgsphere`.
+- Rollback: a named disposable MySQL database
+  `orgsphere_d1_verification_20261205` was absent, freshly migrated,
+  baseline-seeded, rolled back with all five migrations, re-migrated, and
+  verified with 15 tables and five migration-ledger rows. The disposable
+  database was then removed. No rollback was performed against `orgsphere`.
 
 No credentials, secret values, or database dumps belong in this report.

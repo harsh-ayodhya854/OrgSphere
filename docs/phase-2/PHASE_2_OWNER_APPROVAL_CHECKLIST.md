@@ -56,6 +56,11 @@ Tenant databases/accounts, production operations, KMS/secrets, authentication,
 RBAC, Developer Console, WebAuthn activation, Attendance, backup/restore
 accounts and all new MySQL accounts/grants remain outside this authorization.
 
+Independent verification of the 15-table schema, migration ledger, singleton,
+bootstrap state, account grants, allowed/denied operations, TLS limitation,
+and disposable rollback/re-migration has passed. D1 may proceed to owner
+acceptance review without additional implementation scope.
+
 ### G0 - Specific implementation authorization
 
 - [ ] Review the master plan and readiness assessment.

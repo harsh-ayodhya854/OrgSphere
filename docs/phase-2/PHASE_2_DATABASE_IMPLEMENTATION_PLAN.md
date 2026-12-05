@@ -25,7 +25,9 @@ database. The two exact account identities authenticate as
 Runtime UPDATE/INSERT and migration ledger operations were verified in
 transactions; prohibited runtime DDL/DELETE, database creation, and unrelated
 schema access were denied. A real disposable rollback/re-migration target
-remains a separate executable verification step.
+was subsequently created under the dedicated name
+`orgsphere_d1_verification_20261205`, migrated, rolled back, re-migrated,
+verified, and removed. The actual `orgsphere` database was not rolled back.
 
 ## Non-negotiable database boundaries
 

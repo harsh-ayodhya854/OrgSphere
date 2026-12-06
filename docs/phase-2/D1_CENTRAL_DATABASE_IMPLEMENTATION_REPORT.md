@@ -2,10 +2,13 @@
 
 ## Status and authorization
 
-D1 is owner-authorized and its implementation source exists in the repository.
-Final evidence closure and owner acceptance remain pending. Live MySQL,
-rollback/re-migration, and exact test-console claims retain their evidence
-classification until raw artifacts are available. No later phase is authorized.
+D1 is owner-authorized, its implementation source exists in the repository,
+and the owner formally accepted the Phase 2 D1 development foundation on
+2026-12-06. Live MySQL, rollback/re-migration, and exact test-console claims
+retain their previously reported classification where raw artifacts are
+unavailable. Production readiness is not approved; no later phase is authorized.
+
+**D1 ACCEPTED — PHASE 2 D1 CLOSED WITH DOCUMENTED EVIDENCE LIMITATIONS**
 
 The approved boundary is Central Platform Database Foundation only. This
 report does not authorize or implement tenant provisioning, authentication,
@@ -195,25 +198,29 @@ This section separates implemented source from historically reported execution:
   services, health command, bootstrap service and audit foundation.
 - Previously reported execution: migrations 1-5 against the isolated local `orgsphere` database
   with `orgsphere_d1_migration@localhost`.
-- Migration status: all 5 migrations are recorded in `central_migrations`;
-  migration status is `Ran` for batch 1/2 as applicable.
-- Schema: all 15 inventory tables are visible to the migration account.
-- Baseline: one `platform` bootstrap row exists with `uninitialized`.
-- Singleton: duplicate and invalid-FK behavior are covered by the centralized
-  test suite; the actual database has no Developer designation.
-- Bootstrap: retry, stale-attempt and initialized-prerequisite behavior pass
-  automated SQLite-backed tests; no WebAuthn row or Developer identity is created.
+- Previously reported migration status: all 5 migrations were recorded in
+  `central_migrations` with status `Ran` for batch 1/2 as applicable.
+- Previously reported schema inspection: all 15 inventory tables were visible
+  to the migration account.
+- Previously reported baseline inspection: one `platform` bootstrap row
+  existed with `uninitialized`.
+- Implemented singleton tests cover duplicate and invalid-FK behavior;
+  previously reported live database inspection found no Developer designation.
+- Implemented bootstrap tests cover retry, stale-attempt and
+  initialized-prerequisite behavior; prior reports state they passed with
+  SQLite-backed tests. No WebAuthn row or Developer identity was created.
 - Previously reported privilege evidence: both accounts authenticate as `@localhost`; runtime allowed
   bootstrap UPDATE and audit INSERT were verified; runtime DELETE, DDL and
   unrelated-schema access were denied.
-- Migration: CREATE in `orgsphere`, migration-ledger access and migration status
-  were verified; database creation and unrelated-schema access were denied.
-- TLS: both D1 accounts connect with TLS and
+- Previously reported migration checks: CREATE in `orgsphere`,
+  migration-ledger access and migration status were verified; database
+  creation and unrelated-schema access were denied.
+- Previously reported TLS result: both D1 accounts connected with TLS and
   `TLS_AES_256_GCM_SHA384` when certificate verification is disabled. A
   certificate-verifying connection through `127.0.0.1` currently fails because
   the WAMP certificate CN does not match the endpoint. Identity verification
   remains unresolved and is not production-ready.
-- Backup: an SQL backup of the pre-migration database was created locally
+- Previously reported backup: an SQL backup of the pre-migration database was created locally
   outside the repository with zero pre-existing data rows.
 - Automated test counts are previously reported: the Central foundation suite passes 10 tests with 51
   assertions; the full Laravel suite passes 12 tests with 53 assertions.

@@ -20,7 +20,12 @@ implementation. Historical completion reports retain their original status.
   and token boundaries: owner-approved architecture.
 - MySQL users and privileges: deferred until a separate least-privilege plan
   is approved.
-- Phase 2 implementation: not authorized.
+- Phase 2 D1 Central Platform Database Foundation: completed and owner-accepted
+  2026-12-06 for the approved D1 development scope only. This does not declare
+  all Phase 2 deliverables complete.
+- Production readiness: not approved.
+- Phase 3: not started; awaiting separate owner authorization.
+- Future modules: deferred and not authorized.
 
 ## Phase 1.1 - Architecture reconciliation
 
@@ -56,6 +61,10 @@ implementation. Historical completion reports retain their original status.
 
 ## Phase 2 - Central Platform Database Foundation
 
+- D1 status: Completed and owner-accepted 2026-12-06 for the approved
+  development scope only; D1 evidence limitations remain documented.
+- Phase status: Do not infer completion of independent Phase 2 deliverables.
+- Production readiness: Not approved.
 - Objective: Design and implement central platform persistence.
 - Prerequisites: owner-approved architecture baseline, a separately approved
   least-privilege SQL plan for any database operations, and explicit
@@ -70,6 +79,8 @@ implementation. Historical completion reports retain their original status.
 
 ## Phase 3 - Platform Identity, Authentication, MFA and Authorization
 
+- Status: Not started; awaiting separate explicit owner authorization.
+- Authorization: Not granted by D1 acceptance.
 - Objective: Central login and platform authorization.
 - Prerequisites: Central DB and owner-approved Developer passkey policy.
 - Scope: Central users, Developer WebAuthn passkeys, super-admin guards and capability checks.

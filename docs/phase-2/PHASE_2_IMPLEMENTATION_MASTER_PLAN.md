@@ -61,18 +61,22 @@ or replace its phases.
 
 ## D1 implementation status
 
-D1 Central Platform Database Foundation implementation is partially through
-owner review. The schema, migrations, central foundation services and tests have been
-implemented. No live database or test rerun was performed during this evidence
-closure task.
+D1 Central Platform Database Foundation implementation is complete and
+formally owner-accepted for the approved D1 development scope on 2026-12-06.
+This D1 status does not declare the entire Phase 2 complete where independent
+deliverables remain.
 The exact D1 account identities and database-scoped grants are recorded in
 `D1_CENTRAL_DATABASE_IMPLEMENTATION_REPORT.md`. Tenant provisioning, tenant
 accounts, authentication, RBAC, WebAuthn activation, Attendance, production
 operations and secret/KMS integration remain deferred.
-The D1 source inventory is implemented and the Git/remote state is independently
-verified. Live MySQL grant, privilege, rollback/re-migration, and exact test
-counts await raw evidence closure; where earlier reports contain these claims,
-they remain **Previously reported**. Owner acceptance remains pending.
+The D1 source inventory and Git/remote evidence were inspected. Live MySQL
+grant, privilege, rollback/re-migration, and exact test-count results remain
+**Previously reported** where raw evidence is unavailable. These evidence
+limitations are accepted for D1 closure without being promoted to independent
+verification. Production readiness is not approved. Phase 3 is not started and
+awaits separate owner authorization; future modules remain deferred.
+
+**D1 ACCEPTED — PHASE 2 D1 CLOSED WITH DOCUMENTED EVIDENCE LIMITATIONS**
 
 ## Phase 2 scope confirmation
 

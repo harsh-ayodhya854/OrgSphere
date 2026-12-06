@@ -73,11 +73,22 @@ accounts and all new MySQL accounts/grants remain outside this authorization.
   certificate identity verification through `127.0.0.1` remains unresolved
   because the local WAMP certificate CN does not match the endpoint. This is
   not production-ready TLS evidence.
-- **Owner acceptance:** Pending. D1 is not marked accepted.
+- **Owner acceptance:** Accepted on 2026-12-06 for the approved D1 development
+  scope only. The historical review-stage status above is preserved as a
+  snapshot; formal acceptance does not imply production readiness or later
+  phase authorization.
 
-**Recommendation:** Owner review may proceed with the unavailable artifacts
-and TLS identity-verification limitation treated as open evidence gaps and
-risks. No additional implementation scope is implied.
+**D1 ACCEPTED — PHASE 2 D1 CLOSED WITH DOCUMENTED EVIDENCE LIMITATIONS**
+
+Acceptance record:
+
+- Decision: Accepted.
+- Scope: Phase 2 D1 Central Platform Database Foundation only.
+- Acceptance basis: Reviewed implementation and documentation with
+  acknowledged evidence limitations.
+- Production readiness: Not approved.
+- Phase 3: Not authorized.
+- Future modules: Not authorized by this decision.
 
 ### G0 - Specific implementation authorization
 
@@ -250,3 +261,6 @@ Complete only when the owner authorizes a specific next task:
 
 Until this record and all applicable gates are explicitly completed, stop after
 planning and wait for owner review.
+
+The D1 acceptance above is complete; this prospective authorization gate
+continues to apply to any separate future implementation scope.

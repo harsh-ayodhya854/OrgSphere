@@ -2,16 +2,18 @@
 
 ## 1. D1 implementation status
 
-Phase 2 D1 — Central Platform Database Foundation is **Implemented**. The
-required source inventory is present. Earlier D1 reports recorded verification
-as complete, but live database, grant, migration/rollback, and test operations
-were not repeated during this documentation-only review.
+Phase 2 D1 — Central Platform Database Foundation is **Implemented** and
+**Accepted** for the approved development scope. The required source inventory
+is present. Historical database, grant, migration/rollback, and test results
+remain classified as previously reported where raw evidence is unavailable.
 
-## 2. Latest verified Git commit and remote status
+## 2. Previous evidence-closure review Git snapshot
 
 - Branch/upstream: `main` / `origin/main`
-- At review start, latest local commit: `b70672c04b5bdb4c55a18052386e8f799031a124`
-- At review start, latest remote `origin/main`: `b70672c04b5bdb4c55a18052386e8f799031a124`
+- At the previous evidence-closure review start, latest local commit:
+  `b70672c04b5bdb4c55a18052386e8f799031a124`
+- At that review start, latest remote `origin/main`:
+  `b70672c04b5bdb4c55a18052386e8f799031a124`
 - Ahead/behind: `0/0`
 - Working tree: clean at review start
 - The documentation commit produced by this review is the latest commit after
@@ -23,7 +25,7 @@ were not repeated during this documentation-only review.
   `39c4eb410b6c114937aaa46dd1ae8ee634ca4c1d`
 
 The historical commit references are preserved; the stated baseline hash was
-the latest verified commit at the start of this review.
+the latest verified commit at the start of the previous evidence-closure review.
 
 ## 3. Available independent evidence
 
@@ -47,7 +49,8 @@ the latest verified commit at the start of this review.
 | Disposable rollback/re-migration | Reported successful | Not available for independent verification in this closure task. `./storage/logs/laravel.log` has an access-denied entry for `orgsphere_d1_verification_20261205`, not a success transcript. |
 
 These results remain classified as **Previously reported** and must not be
-treated as independently verified.
+treated as independently verified. The owner accepts these limitations for D1
+closure; acceptance does not upgrade the evidence classification.
 
 ## 5. TLS limitation
 
@@ -64,9 +67,10 @@ claim is supported. No TLS configuration or certificate was changed.
 - Reported D1/full test counts and assertions lack raw console transcripts.
 - Rollback/re-migration success lacks a raw success transcript.
 - Certificate identity verification remains unresolved.
-- Owner acceptance has not been granted.
+- Production readiness has not been approved.
+- Phase 3 and future modules are not authorized.
 
-## 7. Final acceptance recommendation
+## 7. Pre-acceptance recommendation snapshot
 
 Review the implemented D1 foundation with the evidence gaps and TLS limitation
 explicitly acknowledged. Do not treat previously reported results as
@@ -74,3 +78,15 @@ independently verified, and do not infer authorization for Phase 3 or any
 future module.
 
 **READY FOR OWNER REVIEW — FORMAL ACCEPTANCE NOT YET GRANTED**
+
+## 8. Formal owner acceptance — 2026-12-06
+
+- Decision: Accepted.
+- Scope: Phase 2 D1 Central Platform Database Foundation only.
+- Acceptance basis: Reviewed implementation and documentation with
+  acknowledged evidence limitations.
+- Production readiness: Not approved.
+- Phase 3: Not authorized.
+- Future modules: Not authorized by this decision.
+
+**D1 ACCEPTED — PHASE 2 D1 CLOSED WITH DOCUMENTED EVIDENCE LIMITATIONS**

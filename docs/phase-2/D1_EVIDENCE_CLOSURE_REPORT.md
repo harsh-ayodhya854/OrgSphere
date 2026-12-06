@@ -103,10 +103,24 @@ dated finalization entry while preserving earlier records.
 | Git remote | Reported synchronized | Live remote, HEAD, and upstream hashes match | Independently verified | Pass |
 | Documentation | Conflicting status | Contradiction identified and checkpoint corrected | Verified | Pass |
 
-## 13. Final D1 evidence closure status
+## 13. Historical evidence closure status before owner decision
 
 **EVIDENCE CLOSURE PARTIALLY COMPLETE — OWNER REVIEW REQUIRED**
 
 No database, MySQL account, grant, migration, application implementation,
 TLS/certificate, or future-phase operation was performed during this closure
 task.
+
+## 14. Formal owner acceptance addendum — 2026-12-06
+
+The preceding evidence-closure status is retained as the historical result of
+that review. The owner subsequently accepted D1 with the evidence limitations
+documented above. The acceptance does not promote previously reported results
+to independently verified evidence.
+
+- Decision: Accepted.
+- Scope: Phase 2 D1 Central Platform Database Foundation only.
+- Production readiness: Not approved.
+- Phase 3 and future modules: Not authorized.
+
+**D1 ACCEPTED — PHASE 2 D1 CLOSED WITH DOCUMENTED EVIDENCE LIMITATIONS**

@@ -1,6 +1,6 @@
 # D1 Final Verification and Acceptance Report
 
-## 1. Executive summary
+## 1. Executive summary — pre-acceptance snapshot
 
 D1 Central Platform Database Foundation source code and repository state have
 been inspected. Owner acceptance remains pending. The 10 D1 tests and 51
@@ -181,9 +181,11 @@ verification, pending owner acceptance, and deferred scope.
 ## 12. Git and remote state
 
 - Branch: `main`, upstream `origin/main`
-- At review start, latest local commit: `b70672c04b5bdb4c55a18052386e8f799031a124`
+- At the previous evidence-closure review start, latest local commit:
+  `b70672c04b5bdb4c55a18052386e8f799031a124`
   (`docs: close D1 evidence and acceptance documentation`)
-- At review start, latest remote commit: `b70672c04b5bdb4c55a18052386e8f799031a124`
+- At that review start, latest remote commit:
+  `b70672c04b5bdb4c55a18052386e8f799031a124`
 - Branch synchronization: `0` ahead, `0` behind
 - Working tree was clean at review start; this documentation package adds the
   authorized review changes recorded in this commit history.
@@ -199,7 +201,7 @@ commits in the current repository and are ancestors of the verified latest
 commit `b70672c04b5bdb4c55a18052386e8f799031a124`. A live
 `git ls-remote origin refs/heads/main` check returned the latest hash.
 
-## 13. Acceptance matrix
+## 13. Acceptance matrix — pre-acceptance review snapshot
 
 | # | Criterion | Result |
 |---|---|---|
@@ -219,10 +221,31 @@ commit `b70672c04b5bdb4c55a18052386e8f799031a124`. A live
 | 14 | Documentation reconciled | Pass |
 | 15 | Latest Git commit and remote verified | Pass |
 
-## 14. Final status
+## 14. Final status — pre-acceptance review snapshot
 
 **READY FOR OWNER REVIEW — FORMAL ACCEPTANCE NOT YET GRANTED**
+
+This was the pre-acceptance review status and is superseded by the dated owner
+acceptance addendum below.
 
 No Phase 3 implementation, tenant provisioning, authentication, RBAC,
 Developer Console activation, WebAuthn, Attendance, or production operations
 were started.
+
+## 15. Formal owner acceptance addendum — 2026-12-06
+
+The preceding status is preserved as the pre-acceptance review snapshot. The
+owner has since formally accepted the D1 development foundation with the
+evidence limitations in this report acknowledged. This decision does not
+reclassify historical evidence or imply production readiness or authorization
+for later work.
+
+- Decision: Accepted.
+- Scope: Phase 2 D1 Central Platform Database Foundation only.
+- Acceptance basis: Reviewed implementation and documentation with
+  acknowledged evidence limitations.
+- Production readiness: Not approved.
+- Phase 3: Not authorized.
+- Future modules: Not authorized by this decision.
+
+**D1 ACCEPTED — PHASE 2 D1 CLOSED WITH DOCUMENTED EVIDENCE LIMITATIONS**

@@ -56,7 +56,12 @@ at the time it was written.
 - MySQL users and privileges: **DEFERRED pending a separately approved
   least-privilege plan**
 - Developer WebAuthn Passkey policy: **OWNER APPROVED**
-- Phase 2 implementation: **NOT AUTHORIZED**
+- Phase 2 D1 Central Platform Database Foundation: **COMPLETED AND
+  OWNER-ACCEPTED 2026-12-06**. This records D1 only and does not declare Phase 2
+  overall complete if any independent deliverables remain.
+- Production readiness: **NOT APPROVED**
+- Phase 3: **NOT STARTED; AWAITING SEPARATE OWNER AUTHORIZATION**
+- Future modules: **DEFERRED; NOT AUTHORIZED**
 
 ## Phase 1.3 - Final security and schema clarification
 
@@ -74,9 +79,18 @@ This targeted pass corrected runtime DELETE wording, provisioning credential
 separation, per-Tenant runtime credential priority, the Developer ER relationship,
 and Phase 1.1 roadmap wording.
 
-## Phase 2 and later implementation
+## Phase 2 D1 and later implementation
 
-Phase 2 and all later implementation phases are future work. The architecture
-baseline is approved, but implementation begins only with explicit owner
-authorization. Database and production disaster-recovery operations remain
-subject to their separate operational approvals and validation.
+**Phase 2 D1 — Central Platform Database Foundation** is completed and
+owner-accepted for the approved development scope only. The evidence
+limitations documented in
+[`../phase-2/D1_EVIDENCE_CLOSURE_REPORT.md`](../phase-2/D1_EVIDENCE_CLOSURE_REPORT.md)
+remain visible; previously reported results are not promoted to independently
+verified. This does not mark the entire Phase 2 complete where independent
+deliverables remain.
+
+Production readiness is not approved. Phase 3 is not started and awaits
+separate owner authorization. Tenant provisioning and all future business
+modules remain deferred and unauthorized. Database and production
+disaster-recovery operations remain subject to their separate operational
+approvals and validation.

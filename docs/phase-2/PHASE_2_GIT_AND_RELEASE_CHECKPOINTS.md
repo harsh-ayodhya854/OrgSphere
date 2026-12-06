@@ -152,7 +152,9 @@ explicitly preserves the local certificate-CN limitation. Documentation correcti
 ### D1 final evidence and Git closure entry - 2026-12-05
 
 This entry preserves the earlier checkpoint while replacing pending status with
-the verified result.
+the Git/evidence-closure result known on 2026-12-05. Its statement that owner
+acceptance remained pending was accurate at that date and is superseded by the
+2026-12-06 formal acceptance entry below.
 
 - Current branch and upstream: `main` tracking `origin/main`.
 - Implementation commit:
@@ -165,15 +167,38 @@ the verified result.
   ancestor of `origin/main`. The commit included the D1 final report,
   implementation report, database plan, master plan, owner checklist, and Git
   checkpoint.
-- Final Git correction commit:
+- Final Git correction commit at that checkpoint:
   `39c4eb410b6c114937aaa46dd1ae8ee634ca4c1d`
   (`docs: record verified D1 Git finalization`) corrected the final report's
-  remote-verification wording. It is the current `HEAD` and `origin/main`.
+  remote-verification wording. At the 2026-12-05 checkpoint, it was `HEAD` and
+  `origin/main`.
 - Live `git ls-remote origin refs/heads/main` verification returned
   `39c4eb410b6c114937aaa46dd1ae8ee634ca4c1d`.
-- `main` is at the same hash as `origin/main`; ahead/behind is `0/0`.
-- Working tree is clean at closure.
+- At that checkpoint, `main` matched `origin/main`; ahead/behind was `0/0`.
+- The working tree was clean at that checkpoint.
 - Database operations and source implementation are not repeated or authorized
   by this Git checkpoint entry.
 - D1 implementation is complete; owner acceptance remains pending.
+- Owner acceptance was pending as of this 2026-12-05 checkpoint; the status is
+  superseded by the 2026-12-06 owner decision below.
 - Future phases remain unauthorized or deferred.
+
+### D1 formal owner acceptance entry — 2026-12-06
+
+The owner formally accepted Phase 2 D1 Central Platform Database Foundation
+for the approved development scope only. The evidence limitations are retained
+in the D1 Evidence Closure Report and are not represented as independently
+verified. This entry does not approve production readiness, Phase 3, or future
+modules.
+
+- Decision: Accepted.
+- Scope: Phase 2 D1 Central Platform Database Foundation only.
+- Production readiness: Not approved.
+- Phase 3: Not started; separate owner authorization required.
+- Future modules: Deferred and not authorized by this decision.
+- Git workflow at acceptance-task start: `main` tracked `origin/main`, both at
+  `d71cc4615dd87e37a6ac2a6f2c690e3f86c43843`, with `0` ahead/`0` behind and
+  clean worktree. The acceptance documentation changes are finalized and
+  verified through the commit and remote checks recorded in the task report.
+
+**D1 ACCEPTED — PHASE 2 D1 CLOSED WITH DOCUMENTED EVIDENCE LIMITATIONS**

@@ -92,6 +92,13 @@ returned the same hash. The acceptance documentation is committed and pushed
 only to the existing `main` upstream; final commit and remote synchronization
 are recorded in the task completion report.
 
+The formal acceptance documentation commit is
+`4a219f8a975bfdc2c75821f8cc6c05cc3f21da5f`
+(`docs: formally accept and close Phase 2 D1`). The normal push to
+`origin/main` succeeded, and live `git ls-remote origin refs/heads/main`
+returned this exact hash. Local `HEAD` and `origin/main` matched with `0`
+ahead and `0` behind after the push.
+
 Historical implementation and verification records are preserved in Git and
 in the D1 reports. Their presence does not change evidence classification.
 

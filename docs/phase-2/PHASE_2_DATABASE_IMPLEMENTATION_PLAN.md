@@ -17,17 +17,17 @@ The D1 Central table inventory has been implemented and reviewed in
 `D1_CENTRAL_DATABASE_IMPLEMENTATION_REPORT.md`; future tenant tables remain
 conceptual and separately gated.
 
-## Verified D1 execution status
+## D1 execution status
 
-Migrations 1-5 are recorded as `Ran` in the local isolated `orgsphere`
-database. The two exact account identities authenticate as
+Earlier reports record migrations 1-5 as `Ran` in the local isolated
+`orgsphere` database and record the two exact account identities as
 `orgsphere_d1_migration@localhost` and `orgsphere_d1_runtime@localhost`.
-Runtime UPDATE/INSERT and migration ledger operations were verified in
-transactions; prohibited runtime DDL/DELETE, database creation, and unrelated
-schema access were denied. A real disposable rollback/re-migration target
-was subsequently created under the dedicated name
-`orgsphere_d1_verification_20261205`, migrated, rolled back, re-migrated,
-verified, and removed. The actual `orgsphere` database was not rolled back.
+Those runtime, migration-ledger, denied-operation, and schema-access claims
+remain **Previously reported** because live read-only grant evidence was not
+available in this closure pass. The disposable target
+`orgsphere_d1_verification_20261205` and its rollback/re-migration claim
+remain **Previously reported** because no raw success log was found. The
+actual `orgsphere` database was not modified during this evidence closure task.
 
 ## Non-negotiable database boundaries
 

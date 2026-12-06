@@ -62,14 +62,17 @@ or replace its phases.
 ## D1 implementation status
 
 D1 Central Platform Database Foundation implementation is partially through
-owner review. The schema, migrations, central foundation services and tests
-have been implemented and local migration, privilege and test verification
-has passed.
+owner review. The schema, migrations, central foundation services and tests have been
+implemented. No live database or test rerun was performed during this evidence
+closure task.
 The exact D1 account identities and database-scoped grants are recorded in
 `D1_CENTRAL_DATABASE_IMPLEMENTATION_REPORT.md`. Tenant provisioning, tenant
 accounts, authentication, RBAC, WebAuthn activation, Attendance, production
 operations and secret/KMS integration remain deferred.
-Independent D1 verification is complete; owner acceptance remains pending.
+The D1 source inventory is implemented and the Git/remote state is independently
+verified. Live MySQL grant, privilege, rollback/re-migration, and exact test
+counts await raw evidence closure; where earlier reports contain these claims,
+they remain **Previously reported**. Owner acceptance remains pending.
 
 ## Phase 2 scope confirmation
 

@@ -2,9 +2,10 @@
 
 ## Status and authorization
 
-D1 is owner-authorized and has been independently implemented and verified
-against the local MySQL target. Final owner acceptance remains pending. No
-later phase is authorized.
+D1 is owner-authorized and its implementation source exists in the repository.
+Final evidence closure and owner acceptance remain pending. Live MySQL,
+rollback/re-migration, and exact test-console claims retain their evidence
+classification until raw artifacts are available. No later phase is authorized.
 
 The approved boundary is Central Platform Database Foundation only. This
 report does not authorize or implement tenant provisioning, authentication,
@@ -186,13 +187,13 @@ Password rotation replaces the password for only the named account; revocation
 drops only that exact `'orgsphere_d1_migration'@'localhost'` or
 `'orgsphere_d1_runtime'@'localhost'` account.
 
-## Implementation and verification results
+## Implementation and evidence classification
 
-This section records verified D1 work:
+This section separates implemented source from historically reported execution:
 
 - Documented and implemented: Central configuration, the 15-table schema, models,
   services, health command, bootstrap service and audit foundation.
-- Executed: migrations 1-5 against the isolated local `orgsphere` database
+- Previously reported execution: migrations 1-5 against the isolated local `orgsphere` database
   with `orgsphere_d1_migration@localhost`.
 - Migration status: all 5 migrations are recorded in `central_migrations`;
   migration status is `Ran` for batch 1/2 as applicable.
@@ -202,7 +203,7 @@ This section records verified D1 work:
   test suite; the actual database has no Developer designation.
 - Bootstrap: retry, stale-attempt and initialized-prerequisite behavior pass
   automated SQLite-backed tests; no WebAuthn row or Developer identity is created.
-- Privileges: both accounts authenticate as `@localhost`; runtime allowed
+- Previously reported privilege evidence: both accounts authenticate as `@localhost`; runtime allowed
   bootstrap UPDATE and audit INSERT were verified; runtime DELETE, DDL and
   unrelated-schema access were denied.
 - Migration: CREATE in `orgsphere`, migration-ledger access and migration status
@@ -214,12 +215,12 @@ This section records verified D1 work:
   remains unresolved and is not production-ready.
 - Backup: an SQL backup of the pre-migration database was created locally
   outside the repository with zero pre-existing data rows.
-- Automated tests: the Central foundation suite passes 10 tests with 51
+- Automated test counts are previously reported: the Central foundation suite passes 10 tests with 51
   assertions; the full Laravel suite passes 12 tests with 53 assertions.
 - Configuration correction: `DB_CONNECTION` now selects `central` and
   `MYSQL_ATTR_SSL_VERIFY_SERVER_CERT=false` is explicit for the documented
   local CN mismatch; TLS encryption remains enabled.
-- Rollback: a named disposable MySQL database
+- Previously reported rollback: a named disposable MySQL database
   `orgsphere_d1_verification_20261205` was absent, freshly migrated,
   baseline-seeded, rolled back with all five migrations, re-migrated, and
   verified with 15 tables and five migration-ledger rows. The disposable

@@ -134,6 +134,8 @@ remote. The branch was synchronized after the push.
 
 ## D1 implementation checkpoint
 
+**Historical checkpoint text (preserved):**
+
 The D1 implementation work is in progress as the owner-authorized continuation
 of the existing Phase 2 scope. Initial repository state was `main` at
 `91271f4fb4eba2a2de004075730609bdc4310b99`, with the branch synchronized to
@@ -145,6 +147,33 @@ verification are pending the staged-diff review and owner-facing evidence.
 The local D1 migration status, 15-table inventory, runtime/migration account
 identity, TLS session, least-privilege denials and PHPUnit results have now
 been verified. Configuration now selects the `central` connection and
-explicitly preserves the local certificate-CN limitation. Remaining work is
-documentation correction review and the finalization commit/remote
-verification.
+explicitly preserves the local certificate-CN limitation. Documentation correction review and finalization are complete.
+
+### D1 final evidence and Git closure entry - 2026-12-05
+
+This entry preserves the earlier checkpoint while replacing pending status with
+the verified result.
+
+- Current branch and upstream: `main` tracking `origin/main`.
+- Implementation commit:
+  `36381565fc49b5fee04d426573b47ab48d2c525a`
+  (`fix: verify and document D1 central database foundation`) exists locally
+  and is an ancestor of `origin/main`.
+- Final verification documentation commit:
+  `64761fd4f07285cddb53153fa0c2fad886dfb0c3`
+  (`docs: finalize Phase 2 D1 verification evidence`) exists locally and is an
+  ancestor of `origin/main`. The commit included the D1 final report,
+  implementation report, database plan, master plan, owner checklist, and Git
+  checkpoint.
+- Final Git correction commit:
+  `39c4eb410b6c114937aaa46dd1ae8ee634ca4c1d`
+  (`docs: record verified D1 Git finalization`) corrected the final report's
+  remote-verification wording. It is the current `HEAD` and `origin/main`.
+- Live `git ls-remote origin refs/heads/main` verification returned
+  `39c4eb410b6c114937aaa46dd1ae8ee634ca4c1d`.
+- `main` is at the same hash as `origin/main`; ahead/behind is `0/0`.
+- Working tree is clean at closure.
+- Database operations and source implementation are not repeated or authorized
+  by this Git checkpoint entry.
+- D1 implementation is complete; owner acceptance remains pending.
+- Future phases remain unauthorized or deferred.

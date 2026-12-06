@@ -56,10 +56,12 @@ Tenant databases/accounts, production operations, KMS/secrets, authentication,
 RBAC, Developer Console, WebAuthn activation, Attendance, backup/restore
 accounts and all new MySQL accounts/grants remain outside this authorization.
 
-Independent verification of the 15-table schema, migration ledger, singleton,
-bootstrap state, account grants, allowed/denied operations, TLS limitation,
-and disposable rollback/re-migration has passed. D1 may proceed to owner
-acceptance review without additional implementation scope.
+The D1 source inventory exists and repository/remote Git evidence has been
+independently verified. Live MySQL grant and privilege evidence, exact test
+console counts, and rollback/re-migration success remain
+**Previously reported** or **Blocked** pending raw artifacts; they must not be
+treated as independently re-established. D1 remains in owner acceptance review
+only, with no additional implementation scope.
 
 ### G0 - Specific implementation authorization
 

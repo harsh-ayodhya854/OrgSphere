@@ -151,7 +151,23 @@ No rollback or drop operation was executed against `orgsphere`.
 | Live privilege checks | Allowed/denied operations | N/A | Blocked; no approved read-only credential inspection |
 | Disposable rollback/re-migration | 5 migrations | N/A | Previously reported; one access-denied log entry is not success evidence |
 
-## 10. Documentation corrections
+## 10. Evidence artifact availability
+
+The following inventory records artifacts available in the repository at this
+review. A prior Markdown claim is not raw execution evidence.
+
+| Evidence requested | Availability and exact location | Classification |
+|---|---|---|
+| Migration account `SHOW GRANTS` output | Not found in the repository or available execution artifacts. Not available for independent verification in this closure task. | Previously reported; not independently verified |
+| Runtime account `SHOW GRANTS` output | Not found in the repository or available execution artifacts. Not available for independent verification in this closure task. | Previously reported; not independently verified |
+| D1 test execution output (10 tests, 51 assertions) | Raw console output not found. Repository artifact `./.phpunit.result.cache` lists the 10 D1 test cases and zero recorded defects, but is not a raw execution transcript and does not establish the reported assertion count. | Test count previously reported; cache independently inspected |
+| Full Laravel test execution output (12 tests, 53 assertions) | Raw console output not found. Repository artifact `./.phpunit.result.cache` records the D1 and two stock test cases, but does not establish the reported full-suite assertion count. | Previously reported; not independently verified |
+| Disposable rollback/re-migration transcript | No success transcript found. Repository artifact `./storage/logs/laravel.log` contains an access-denied entry referencing `orgsphere_d1_verification_20261205`, not evidence of the claimed successful sequence. | Previously reported; not independently verified |
+
+For each unavailable raw artifact above: **Not available for independent
+verification in this closure task.**
+
+## 11. Documentation corrections
 
 The D1 implementation report heading now distinguishes final verification
 status from owner acceptance. It accurately records the migration account's
@@ -162,20 +178,28 @@ The owner checklist, master plan, database implementation plan, and Git
 checkpoint now distinguish implementation, execution, testing, independent
 verification, pending owner acceptance, and deferred scope.
 
-## 11. Git and remote state
+## 12. Git and remote state
 
-- Branch: `main`
-- Remote: `origin/main`
+- Branch: `main`, upstream `origin/main`
+- At review start, latest local commit: `b70672c04b5bdb4c55a18052386e8f799031a124`
+  (`docs: close D1 evidence and acceptance documentation`)
+- At review start, latest remote commit: `b70672c04b5bdb4c55a18052386e8f799031a124`
 - Branch synchronization: `0` ahead, `0` behind
+- Working tree was clean at review start; this documentation package adds the
+  authorized review changes recorded in this commit history.
 - Existing untracked `docs.zip`: preserved and not staged
 - `.env`, credentials, generated dependencies, and database dumps: not staged
 
 The implementation commit is
 `36381565fc49b5fee04d426573b47ab48d2c525a`. Final verification documentation
-is committed and verified at
-`64761fd4f07285cddb53153fa0c2fad886dfb0c3`.
+was committed as `64761fd4f07285cddb53153fa0c2fad886dfb0c3`. The subsequent
+Git finalization commit was
+`39c4eb410b6c114937aaa46dd1ae8ee634ca4c1d`. Both hashes are historical
+commits in the current repository and are ancestors of the verified latest
+commit `b70672c04b5bdb4c55a18052386e8f799031a124`. A live
+`git ls-remote origin refs/heads/main` check returned the latest hash.
 
-## 12. Acceptance matrix
+## 13. Acceptance matrix
 
 | # | Criterion | Result |
 |---|---|---|
@@ -193,11 +217,11 @@ is committed and verified at
 | 12 | D1 test cache inspected; exact assertion count not independently re-established | Partial |
 | 13 | Full Laravel test exact execution/count | Previously reported |
 | 14 | Documentation reconciled | Pass |
-| 15 | Git commit and remote verification completed | Pass |
+| 15 | Latest Git commit and remote verified | Pass |
 
-## 13. Final status
+## 14. Final status
 
-**EVIDENCE CLOSURE PARTIALLY COMPLETE — OWNER REVIEW REQUIRED**
+**READY FOR OWNER REVIEW — FORMAL ACCEPTANCE NOT YET GRANTED**
 
 No Phase 3 implementation, tenant provisioning, authentication, RBAC,
 Developer Console activation, WebAuthn, Attendance, or production operations

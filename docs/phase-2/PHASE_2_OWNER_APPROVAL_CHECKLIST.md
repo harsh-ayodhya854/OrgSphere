@@ -56,12 +56,28 @@ Tenant databases/accounts, production operations, KMS/secrets, authentication,
 RBAC, Developer Console, WebAuthn activation, Attendance, backup/restore
 accounts and all new MySQL accounts/grants remain outside this authorization.
 
-The D1 source inventory exists and repository/remote Git evidence has been
-independently verified. Live MySQL grant and privilege evidence, exact test
-console counts, and rollback/re-migration success remain
-**Previously reported** or **Blocked** pending raw artifacts; they must not be
-treated as independently re-established. D1 remains in owner acceptance review
-only, with no additional implementation scope.
+#### D1 final owner acceptance status
+
+- **Implementation:** Complete as recorded in the implementation report and
+  source inventory. This evidence-closure task made no implementation changes.
+- **Verification:** Reported complete in earlier D1 documentation; this task
+  did not repeat database, migration, rollback, or test commands.
+- **Independently verified in this review:** Required source files exist;
+  current branch/upstream and local/remote Git hashes were checked; final
+  verification commit history was inspected.
+- **Evidence unavailable:** Raw `SHOW GRANTS` output for both accounts, raw
+  D1/full Laravel test console output and assertion counts, and a successful
+  disposable rollback/re-migration transcript. These claims remain
+  **Previously reported**, not independently established.
+- **TLS limitation:** Encrypted transport was previously reported, but
+  certificate identity verification through `127.0.0.1` remains unresolved
+  because the local WAMP certificate CN does not match the endpoint. This is
+  not production-ready TLS evidence.
+- **Owner acceptance:** Pending. D1 is not marked accepted.
+
+**Recommendation:** Owner review may proceed with the unavailable artifacts
+and TLS identity-verification limitation treated as open evidence gaps and
+risks. No additional implementation scope is implied.
 
 ### G0 - Specific implementation authorization
 

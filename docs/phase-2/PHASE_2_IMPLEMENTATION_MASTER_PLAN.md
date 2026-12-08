@@ -2,11 +2,14 @@
 
 ## Status and authority
 
-This is a planning and readiness package only. It does not authorize code,
-database, credential, infrastructure, deployment, or operational changes.
-Phase 2 implementation and every later work package remain blocked until the
-owner explicitly approves a specific scope. Approval of this plan is not
-blanket authorization.
+This planning and readiness package itself does not grant blanket authorization
+for code, database, credential, infrastructure, deployment, or operational
+changes. Within Phase 2, the specifically authorized D1 Central Platform Database
+Foundation work package is completed and formally owner-accepted as of
+2026-12-06 (see [D1 implementation status](#d1-implementation-status) below).
+D1 acceptance does not authorize any additional work package; any remaining
+Phase 2 work and every later phase require their own explicit owner
+authorization.
 
 The approved architecture baseline is recorded in the
 [Technical Decision Register](../architecture/TECHNICAL_DECISION_REGISTER.md).
@@ -143,7 +146,9 @@ the next one.
 ### WP2 - Central Platform Database Foundation
 
 Maps to canonical **Phase 2**. It is the only package that could be called
-"Phase 2 implementation"; it is not authorized by this planning request.
+"Phase 2 implementation"; this planning document itself did not authorize it
+(D1 was subsequently authorized separately and accepted on 2026-12-06, while any
+remaining Phase 2 deliverables remain separately gated).
 
 **Why first:** Central identity, organization registry, bootstrap state, and
 migration history are prerequisites for tenant lifecycle and central

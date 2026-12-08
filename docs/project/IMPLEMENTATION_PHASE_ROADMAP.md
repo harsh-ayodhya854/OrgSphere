@@ -14,14 +14,22 @@ The canonical detailed roadmap is
 - Git-based version control: official and mandatory project workflow; see
   [`../development/GIT_WORKFLOW.md`](../development/GIT_WORKFLOW.md)
 - Separate local OrgSphere source-code backup workflow: discontinued
-- Architecture baseline: owner-approved 2026-12-03; implementation remains
-  unauthorized
+- Architecture baseline: owner-approved 2026-12-03; implementation and
+  operational actions remain separately gated
 - Central vs Tenant authentication, guard, provider, route, middleware, session
   and token boundaries: owner-approved architecture
 - MySQL users and privileges: deferred pending a separately approved
   least-privilege plan
 - Developer WebAuthn Passkey policy: owner approved
-- Phase 2: not authorized
+- Phase 2 D1 Central Platform Database Foundation: completed and formally
+  owner-accepted on 2026-12-06 for the approved D1 development scope only
+  (**D1 ACCEPTED — PHASE 2 D1 CLOSED WITH DOCUMENTED EVIDENCE LIMITATIONS**).
+  Any remaining independent Phase 2 deliverable retains its own approval gate
+- D1 acceptance boundaries: D1 acceptance does not authorize Phase 3, tenant
+  provisioning, authentication, RBAC, Developer Console, WebAuthn implementation,
+  Attendance, or future modules
+- Production readiness: not approved
+- Phase 3 and later work: not started and remain separately gated
 
 Architecture acceptance and explicit implementation authorization remain
 separate milestones. No roadmap status authorizes implementation.

@@ -46,7 +46,12 @@
 - Central vs Tenant authentication, guard, provider, route, middleware, session and token boundaries: owner-approved architecture
 - MySQL users and privileges: deferred pending separate least-privilege approval
 - Developer WebAuthn Passkey policy: owner approved
-- Phase 2: not authorized
+- Phase 2 D1 Central Platform Database Foundation: completed and formally
+  owner-accepted on 2026-12-06 for the approved D1 development scope only, with
+  documented evidence limitations retained; do not infer that independent Phase 2
+  deliverables, if any, are complete
+- Production readiness: not approved
+- Phase 3 and later work: not started and remain separately gated
 
 Historical phase reports retain the status recorded when written; consult the
 Technical Decision Register and

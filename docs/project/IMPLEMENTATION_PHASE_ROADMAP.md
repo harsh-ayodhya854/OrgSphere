@@ -36,7 +36,11 @@ The canonical detailed roadmap is
   provisioning, authentication, RBAC, Developer Console, WebAuthn implementation,
   Attendance, or future modules
 - Production readiness: not approved
-- Phase 3 and later work: not started and not authorized (separately gated)
+- Phase 3: Platform Identity, Authentication, MFA and Authorization —
+  development implementation completed and tested in SQLite test suite
+  (awaiting owner acceptance; production readiness and live MySQL execution
+  remain separately gated)
+- Phase 4 and later work: not started and not authorized (separately gated)
 
 Architecture acceptance and explicit implementation authorization remain
 separate milestones. No roadmap status authorizes implementation.

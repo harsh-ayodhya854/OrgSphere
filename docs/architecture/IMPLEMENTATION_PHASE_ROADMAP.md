@@ -31,9 +31,11 @@ implementation. Historical completion reports retain their original status.
   outside D1 requires owner clarification.
 - Production readiness: not approved.
 - Phase 3: Platform Identity, Authentication, MFA and Authorization —
-  development implementation completed and tested in SQLite test suite
-  (awaiting owner acceptance; production readiness and live MySQL execution
-  remain separately gated).
+  all four implementation increments completed, security-reviewed, Pint-clean,
+  and tested (`29 tests, 229 assertions` in SQLite test suite); the two
+  `database/migrations/central_phase3/` migrations have not yet been executed
+  against live local Central MySQL, and production readiness and live MySQL
+  execution/runtime grants remain separately gated (awaiting owner acceptance).
 - Future modules: deferred and not authorized.
 
 ## Phase 1.1 - Architecture reconciliation

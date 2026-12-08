@@ -153,8 +153,25 @@ class CentralWebAuthnTest extends TestCase
 
         $this->assertAuthenticatedAs($dev, 'central');
 
-        // 6. Backup credential can be revoked while primary remains, but last active cannot be revoked
+        // 6. Revoking a passkey requires recent re-verification; once reverified, backup can be revoked while last active cannot
         $backupId = $backupResponse->json('credential.id');
+        $this->deleteJson("/platform/webauthn/credentials/{$backupId}")->assertStatus(403);
+
+        $reverifyOpts = $this->postJson('/platform/reverify/options')->assertOk()->json('options');
+        $reverifyAssertion = $this->buildAssertionCredential(
+            credentialId: $primaryCredId,
+            challengeB64: $reverifyOpts['challenge'],
+            origin: 'https://localhost',
+            rpId: 'localhost',
+            privateKeyPem: $primaryKey['private_pem'],
+            userHandle: (string) $dev->id,
+            signCount: 2,
+            userVerified: true,
+        );
+        $this->postJson('/platform/reverify/verify', ['credential' => $reverifyAssertion])
+            ->assertOk()
+            ->assertJsonPath('reverified', true);
+
         $this->deleteJson("/platform/webauthn/credentials/{$backupId}")->assertOk();
 
         $primaryId = PlatformWebauthnCredential::query()

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Central;
 
 use App\Http\Controllers\Controller;
+use App\Http\Middleware\Central\RequireCentralReverification;
 use App\Models\Central\PlatformUser;
 use App\Models\Central\PlatformWebauthnCredential;
 use App\Services\Central\CentralWebAuthnService;
@@ -229,6 +230,10 @@ class CentralWebAuthnController extends Controller
 
             Auth::guard('central')->login($user, false);
             $request->session()->regenerate();
+            $request->session()->forget([
+                RequireCentralReverification::SESSION_KEY,
+                CentralRecoveryController::SESSION_RECOVERY_ONLY,
+            ]);
             $user->forceFill(['last_login_at' => now('UTC')])->save();
 
             $this->auditLogger->record(

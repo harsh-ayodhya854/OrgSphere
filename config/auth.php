@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Central\PlatformUser;
 use App\Models\User;
 
 return [
@@ -72,7 +73,7 @@ return [
         ],
         'central_users' => [
             'driver' => 'eloquent',
-            'model' => App\Models\Central\PlatformUser::class,
+            'model' => PlatformUser::class,
         ],
 
         // 'users' => [

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\PlatformBootstrapStatus;
+use App\Services\Central\CentralDatabaseHealthCheck;
 use App\Services\Central\PlatformAuditLogger;
 use App\Services\Central\PlatformBootstrapStateService;
 use Illuminate\Database\QueryException;
@@ -321,7 +322,7 @@ class CentralDatabaseFoundationTest extends TestCase
 
     public function test_health_check_supports_sqlite_test_connection(): void
     {
-        $result = app(\App\Services\Central\CentralDatabaseHealthCheck::class)->check();
+        $result = app(CentralDatabaseHealthCheck::class)->check();
 
         $this->assertSame('ok', $result['status']);
         $this->assertSame('sqlite', $result['driver']);

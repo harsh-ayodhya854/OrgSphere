@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Central;
 
 use App\Http\Controllers\Controller;
+use App\Http\Middleware\Central\RequireCentralReverification;
 use App\Models\Central\PlatformUser;
 use App\Services\Central\PlatformAuditLogger;
 use App\Services\Central\PlatformRecoveryService;
@@ -79,6 +80,7 @@ class CentralRecoveryController extends Controller
 
         Auth::guard('central')->login($user, false);
         $request->session()->regenerate();
+        $request->session()->forget(RequireCentralReverification::SESSION_KEY);
         $request->session()->put(self::SESSION_RECOVERY_ONLY, true);
 
         $this->auditLogger->record(

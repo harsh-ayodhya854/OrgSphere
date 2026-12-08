@@ -42,12 +42,12 @@ class CentralWebAuthnService
         private readonly PlatformAuditLogger $auditLogger,
     ) {
         $attestationManager = new AttestationStatementSupportManager([
-            new NoneAttestationStatementSupport(),
+            new NoneAttestationStatementSupport,
         ]);
 
         $this->serializer = (new WebauthnSerializerFactory($attestationManager))->create();
 
-        $ceremonyFactory = new CeremonyStepManagerFactory();
+        $ceremonyFactory = new CeremonyStepManagerFactory;
         $ceremonyFactory->setAttestationStatementSupportManager($attestationManager);
         $ceremonyFactory->setAllowedOrigins(
             (array) config('central.webauthn.allowed_origins', ['https://localhost', 'http://localhost']),
@@ -324,7 +324,7 @@ class CentralWebAuthnService
             type: PublicKeyCredentialDescriptor::CREDENTIAL_TYPE_PUBLIC_KEY,
             transports: $stored->transports ?? [],
             attestationType: $stored->attestation_type ?? 'none',
-            trustPath: new EmptyTrustPath(),
+            trustPath: new EmptyTrustPath,
             aaguid: $stored->aaguid ? Uuid::fromString($stored->aaguid) : Uuid::fromString('00000000-0000-0000-0000-000000000000'),
             credentialPublicKey: base64_decode((string) $stored->public_key, true) ?: '',
             userHandle: (string) $user->id,

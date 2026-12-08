@@ -1,8 +1,8 @@
 <?php
 
+use App\Services\Central\CentralDatabaseHealthCheck;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
-use App\Services\Central\CentralDatabaseHealthCheck;
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());

@@ -37,10 +37,10 @@ Route::middleware(['auth:central', 'central.active'])->group(function (): void {
             ->name('webauthn.register.options');
         Route::post('/webauthn/register/verify', [CentralWebAuthnController::class, 'verifyRegistration'])
             ->name('webauthn.register.verify');
-        Route::delete('/webauthn/credentials/{credentialId}', [CentralWebAuthnController::class, 'revokeCredential'])
-            ->name('webauthn.credentials.revoke');
 
         Route::middleware(['central.reverified'])->group(function (): void {
+            Route::delete('/webauthn/credentials/{credentialId}', [CentralWebAuthnController::class, 'revokeCredential'])
+                ->name('webauthn.credentials.revoke');
             Route::post('/recovery/codes/issue', [CentralRecoveryController::class, 'issueCodes'])
                 ->name('recovery.codes.issue');
         });

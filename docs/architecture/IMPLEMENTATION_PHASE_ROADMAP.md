@@ -67,22 +67,29 @@ implementation. Historical completion reports retain their original status.
 
 ## Phase 2 - Central Platform Database Foundation
 
-- D1 status: Completed and owner-accepted 2026-12-06 for the approved
-  development scope only; D1 evidence limitations remain documented.
-- Phase status: Any genuinely remaining independent Phase 2 deliverables are
-  separately gated; whether any remain outside D1 requires owner clarification.
+- D1 status: Completed and formally owner-accepted on 2026-12-06 for the
+  approved D1 development scope only.
+- D1 evidence limitations: Retained as documented and not independently promoted.
+- D1 implementation: Closed; do not reopen or repeat.
+- Additional independent Phase 2 deliverables: Their existence and exact
+  remaining scope require owner clarification; no additional Phase 2
+  implementation is authorized by D1 acceptance.
 - Production readiness: Not approved.
 - Objective: Design and implement central platform persistence.
-- Prerequisites: owner-approved architecture baseline, a separately approved
-  least-privilege SQL plan for any database operations, and explicit
-  implementation authorization.
+- Prerequisites: Owner-approved architecture baseline, bounded local D1
+  least-privilege accounts (`orgsphere_d1_migration@localhost` and
+  `orgsphere_d1_runtime@localhost`) authorized for D1 only, and explicit owner
+  authorization for D1 (satisfied for D1; any additional Phase 2 or database
+  work requires separate explicit authorization).
 - Scope: Central migrations, registry, bootstrap state.
 - Out of scope: Tenant provisioning and application authentication.
 - Database: Central only.
 - Security: Separate migration/runtime credentials.
 - Tests: Schema, uniqueness, lifecycle and audit tests.
 - Rollback: Forward migrations or approved snapshot restore.
-- Approval gate: Explicit owner approval.
+- Approval gate: D1 formally accepted and closed on 2026-12-06; any remaining
+  independent Phase 2 deliverable, tenant/production database operation, or
+  Phase 3+ work requires its own explicit owner approval.
 
 ## Phase 3 - Platform Identity, Authentication, MFA and Authorization
 

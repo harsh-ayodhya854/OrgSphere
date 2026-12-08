@@ -183,11 +183,45 @@ correction was performed on `main` (starting from clean, synchronized
      requires owner clarification.
    - Phase 3 and later phases: not authorized.
 
-This accuracy-correction update is committed and pushed to `origin/main` as a
-separate documentation-only commit following `d5bf2c53123a80124bb018a478ac9bf4d59694c4`
-(exact final commit hash and clean working-tree status verified after push).
+This accuracy-correction update was committed and pushed to `origin/main` as
+`6ec4c9780707b32d9c0fe1f9725445bd67c6809f` (`docs: correct MySQL authorization, Phase 2 scope, and report chronology`),
+verified via `git ls-remote origin refs/heads/main` and `git rev-parse HEAD`
+with clean working-tree status.
 
-## 11. Scope confirmation
+## 11. Final Phase 2 roadmap status alignment (2026-12-08)
+
+Following a final roadmap-alignment check (starting from clean, synchronized
+`6ec4c9780707b32d9c0fe1f9725445bd67c6809f`, `0` ahead / `0` behind
+`origin/main`), the following documentation-only updates were applied:
+
+1. [`docs/architecture/IMPLEMENTATION_PHASE_ROADMAP.md`](../architecture/IMPLEMENTATION_PHASE_ROADMAP.md)
+   - Updated the `Phase 2 - Central Platform Database Foundation` section to
+     remove generic pending-approval wording and clearly state that D1 is
+     completed and formally owner-accepted on 2026-12-06, D1 evidence
+     limitations are retained and not independently promoted, D1 implementation
+     is closed (not to be reopened or repeated), any additional independent Phase
+     2 deliverables require owner clarification, and no additional Phase 2
+     implementation is authorized by D1 acceptance.
+2. [`docs/project/PHASE_ROADMAP.md`](../project/PHASE_ROADMAP.md) (noting that
+   `docs/project/PROJECT_ROADMAP.md` does not exist in the repository;
+   `docs/project/PHASE_ROADMAP.md` is the project roadmap containing the
+   `Phase 2 D1 and later implementation` section)
+   - Replaced the `Phase 2 D1 and later implementation` heading and ambiguous
+     wording with `Phase 2 D1 acceptance and later governance status`, clearly
+     recording that D1 is completed and owner-accepted, no additional Phase 2
+     work package should be presumed, any additional Phase 2 scope requires
+     owner clarification and separate explicit authorization, and Phase 3
+     remains not started and not authorized.
+3. [`docs/phase-2/POST_D1_ACCEPTANCE_DOCUMENTATION_RECONCILIATION_REPORT.md`](./POST_D1_ACCEPTANCE_DOCUMENTATION_RECONCILIATION_REPORT.md)
+   - Recorded `6ec4c9780707b32d9c0fe1f9725445bd67c6809f` and documented this
+     final roadmap status alignment pass.
+
+All formal D1 acceptance boundaries, previously reported evidence
+classifications, bounded local D1 MySQL account authorization, tenant/production
+database restrictions, unapproved production readiness, and Phase 3+ gates
+remain unchanged.
+
+## 12. Scope confirmation
 
 No application source code, migrations, models, services, tests, configuration,
 Composer/npm packages, database schemas, MySQL accounts/grants, TLS settings, or

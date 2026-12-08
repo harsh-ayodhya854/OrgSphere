@@ -85,18 +85,25 @@ This targeted pass corrected runtime DELETE wording, provisioning credential
 separation, per-Tenant runtime credential priority, the Developer ER relationship,
 and Phase 1.1 roadmap wording.
 
-## Phase 2 D1 and later implementation
+## Phase 2 D1 acceptance and later governance status
 
-**Phase 2 D1 — Central Platform Database Foundation** is completed and
-owner-accepted for the approved development scope only. The evidence
+**Phase 2 D1 — Central Platform Database Foundation** is completed and formally
+owner-accepted on 2026-12-06 for the approved development scope only (**D1
+ACCEPTED — PHASE 2 D1 CLOSED WITH DOCUMENTED EVIDENCE LIMITATIONS**). D1
+implementation is closed and must not be reopened or repeated. The evidence
 limitations documented in
 [`../phase-2/D1_EVIDENCE_CLOSURE_REPORT.md`](../phase-2/D1_EVIDENCE_CLOSURE_REPORT.md)
-remain visible; previously reported results are not promoted to independently
-verified. This does not mark the entire Phase 2 complete where independent
-deliverables remain.
+remain retained; previously reported results are not promoted to independently
+verified.
 
-Production readiness is not approved. Phase 3 is not started and awaits
-separate owner authorization. Tenant provisioning and all future business
-modules remain deferred and unauthorized. Database and production
-disaster-recovery operations remain subject to their separate operational
-approvals and validation.
+No additional Phase 2 work package should be presumed from D1 closure. Any
+additional Phase 2 scope requires owner clarification and separate explicit
+authorization.
+
+Production readiness is not approved. Phase 3 remains not started and not
+authorized (awaiting separate explicit owner authorization). Tenant
+provisioning and all future business modules remain deferred and unauthorized.
+Bounded local D1 MySQL account authorization (`orgsphere_d1_migration@localhost`
+and `orgsphere_d1_runtime@localhost`) does not authorize tenant or production
+database operations, which remain subject to separate operational approvals and
+validation.

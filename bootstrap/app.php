@@ -2,6 +2,9 @@
 
 use App\Http\Middleware\Central\EnsureActivePlatformUser;
 use App\Http\Middleware\Central\EnsureCentralSessionCookie;
+use App\Http\Middleware\Central\RequireDeveloperIdentity;
+use App\Http\Middleware\Central\RequirePlatformCapability;
+use App\Http\Middleware\Central\RequireSuperAdmin;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Application;
@@ -38,6 +41,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'central.active' => EnsureActivePlatformUser::class,
+            'central.super_admin' => RequireSuperAdmin::class,
+            'central.capability' => RequirePlatformCapability::class,
+            'central.developer' => RequireDeveloperIdentity::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

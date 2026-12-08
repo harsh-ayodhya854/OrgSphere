@@ -53,14 +53,20 @@ at the time it was written.
   OPERATIONAL ACTIONS REMAIN GATED**
 - Central vs Tenant authentication, guard, provider, route, middleware, session
   and token boundaries: **OWNER-APPROVED ARCHITECTURE**
-- MySQL users and privileges: **DEFERRED pending a separately approved
-  least-privilege plan**
+- MySQL users and privileges: bounded, local, D1-specific grant operations for
+  `orgsphere_d1_migration@localhost` and `orgsphere_d1_runtime@localhost` were
+  **EXPLICITLY AUTHORIZED FOR D1 ONLY** (historical grant verification remains
+  **Previously reported** where raw output is unavailable); tenant provisioning
+  credentials, additional MySQL accounts, production accounts/grants, global
+  privileges, and other database-server operations **REMAIN SEPARATELY GATED**
+  (D1 authorization is not blanket MySQL administration authorization)
 - Developer WebAuthn Passkey policy: **OWNER APPROVED**
 - Phase 2 D1 Central Platform Database Foundation: **COMPLETED AND
-  OWNER-ACCEPTED 2026-12-06**. This records D1 only and does not declare Phase 2
-  overall complete if any independent deliverables remain.
+  OWNER-ACCEPTED 2026-12-06** for the approved D1 development scope only. Any
+  genuinely remaining independent Phase 2 deliverables are separately gated;
+  whether any remain outside D1 requires owner clarification.
 - Production readiness: **NOT APPROVED**
-- Phase 3: **NOT STARTED; AWAITING SEPARATE OWNER AUTHORIZATION**
+- Phase 3: **NOT STARTED; NOT AUTHORIZED; AWAITING SEPARATE OWNER AUTHORIZATION**
 - Future modules: **DEFERRED; NOT AUTHORIZED**
 
 ## Phase 1.3 - Final security and schema clarification

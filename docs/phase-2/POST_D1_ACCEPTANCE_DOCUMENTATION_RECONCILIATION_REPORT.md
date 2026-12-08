@@ -128,16 +128,66 @@ The following classifications remain unchanged and unpromoted:
 
 ## 9. Git finalization and remote verification
 
-- Reconciliation commit hash: `69be7c256075e09cd71b547617e581c1c0a8faaf`
-  (`docs: reconcile active phase status after D1 acceptance`)
-- Push result: `git push origin main` succeeded (`530188e..69be7c2 main -> main`).
-- Remote verification (`git ls-remote origin refs/heads/main` and
-  `git rev-parse HEAD`): both returned `69be7c256075e09cd71b547617e581c1c0a8faaf`.
-- Working-tree status after reconciliation push: `## main...origin/main` (clean).
-- This report (`docs/phase-2/POST_D1_ACCEPTANCE_DOCUMENTATION_RECONCILIATION_REPORT.md`)
-  is committed and pushed as the final documentation-only record of this task.
+### Initial reconciliation and report chronology
 
-## 10. Scope confirmation
+1. **Reconciliation commit (`69be7c256075e09cd71b547617e581c1c0a8faaf`)**:
+   - Message: `docs: reconcile active phase status after D1 acceptance`
+   - Included only the three modified Markdown files:
+     - `docs/architecture/ARCHITECTURE_DOCUMENTATION_INDEX.md`
+     - `docs/project/IMPLEMENTATION_PHASE_ROADMAP.md`
+     - `docs/phase-2/PHASE_2_IMPLEMENTATION_MASTER_PLAN.md`
+   - This report was **not** included in `69be7c256075e09cd71b547617e581c1c0a8faaf`.
+   - Pushed to `origin/main` (`530188e..69be7c2 main -> main`) and verified via
+     `git ls-remote origin refs/heads/main`.
+2. **Initial report commit (`d5bf2c53123a80124bb018a478ac9bf4d59694c4`)**:
+   - Message: `docs: add post-D1 acceptance documentation reconciliation report`
+   - Created after `69be7c256075e09cd71b547617e581c1c0a8faaf` as a separate
+     documentation commit containing only
+     `docs/phase-2/POST_D1_ACCEPTANCE_DOCUMENTATION_RECONCILIATION_REPORT.md`.
+   - Pushed to `origin/main` (`69be7c2..d5bf2c5 main -> main`) and verified
+     present on the remote branch (`git ls-remote origin refs/heads/main` and
+     `git rev-parse HEAD` both returned `d5bf2c53123a80124bb018a478ac9bf4d59694c4`).
+
+## 10. Post-review accuracy correction (2026-12-08)
+
+Following owner review, a narrowly scoped documentation-only accuracy
+correction was performed on `main` (starting from clean, synchronized
+`d5bf2c53123a80124bb018a478ac9bf4d59694c4`, `0` ahead / `0` behind `origin/main`):
+
+1. **Git commit/report chronology**: Corrected Section 9 above so it explicitly
+   records that commit `69be7c256075e09cd71b547617e581c1c0a8faaf` included only
+   the three active status documents, while this report was created afterwards
+   and committed separately as `d5bf2c53123a80124bb018a478ac9bf4d59694c4`.
+2. **MySQL authorization boundaries**: Replaced overly broad "all MySQL users
+   and privileges deferred" wording in
+   [`docs/architecture/ARCHITECTURE_DOCUMENTATION_INDEX.md`](../architecture/ARCHITECTURE_DOCUMENTATION_INDEX.md),
+   [`docs/architecture/IMPLEMENTATION_PHASE_ROADMAP.md`](../architecture/IMPLEMENTATION_PHASE_ROADMAP.md),
+   [`docs/project/IMPLEMENTATION_PHASE_ROADMAP.md`](../project/IMPLEMENTATION_PHASE_ROADMAP.md),
+   and [`docs/project/PHASE_ROADMAP.md`](../project/PHASE_ROADMAP.md) to record:
+   - Bounded, local, D1-specific grant operations for
+     `orgsphere_d1_migration@localhost` and `orgsphere_d1_runtime@localhost`
+     were explicitly authorized for D1 only.
+   - Historical grant verification remains **Previously reported** where raw
+     output is unavailable.
+   - Tenant provisioning credentials, additional MySQL accounts, production
+     accounts/grants, global privileges, and other database-server operations
+     remain separately gated; D1 authorization is not blanket MySQL
+     administration authorization.
+3. **Remaining Phase 2 scope**: Clarified across the active roadmap/index/plan
+   documents that:
+   - D1 work package: formally accepted on 2026-12-06 with documented evidence
+     limitations.
+   - Any genuinely remaining independent Phase 2 deliverables: separately
+     gated, and whether any independent deliverables remain outside D1 cannot be
+     established from the existing approved scope and available evidence and
+     requires owner clarification.
+   - Phase 3 and later phases: not authorized.
+
+This accuracy-correction update is committed and pushed to `origin/main` as a
+separate documentation-only commit following `d5bf2c53123a80124bb018a478ac9bf4d59694c4`
+(exact final commit hash and clean working-tree status verified after push).
+
+## 11. Scope confirmation
 
 No application source code, migrations, models, services, tests, configuration,
 Composer/npm packages, database schemas, MySQL accounts/grants, TLS settings, or

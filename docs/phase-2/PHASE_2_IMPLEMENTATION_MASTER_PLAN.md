@@ -66,8 +66,10 @@ or replace its phases.
 
 D1 Central Platform Database Foundation implementation is complete and
 formally owner-accepted for the approved D1 development scope on 2026-12-06.
-This D1 status does not declare the entire Phase 2 complete where independent
-deliverables remain.
+This D1 status does not declare the entire Phase 2 complete if independent
+deliverables remain; any genuinely remaining independent Phase 2 deliverables
+are separately gated, and whether any remain outside D1 requires owner
+clarification.
 The exact D1 account identities and database-scoped grants are recorded in
 `D1_CENTRAL_DATABASE_IMPLEMENTATION_REPORT.md`. Tenant provisioning, tenant
 accounts, authentication, RBAC, WebAuthn activation, Attendance, production

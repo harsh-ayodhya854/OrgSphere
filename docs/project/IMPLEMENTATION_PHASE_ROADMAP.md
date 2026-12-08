@@ -18,18 +18,25 @@ The canonical detailed roadmap is
   operational actions remain separately gated
 - Central vs Tenant authentication, guard, provider, route, middleware, session
   and token boundaries: owner-approved architecture
-- MySQL users and privileges: deferred pending a separately approved
-  least-privilege plan
+- MySQL users and privileges: bounded, local, D1-specific grant operations for
+  `orgsphere_d1_migration@localhost` and `orgsphere_d1_runtime@localhost` were
+  explicitly authorized for D1 only (historical grant verification remains
+  **Previously reported** where raw output is unavailable); tenant provisioning
+  credentials, additional MySQL accounts, production accounts/grants, global
+  privileges, and other database-server operations remain separately gated (D1
+  authorization is not blanket MySQL administration authorization)
 - Developer WebAuthn Passkey policy: owner approved
 - Phase 2 D1 Central Platform Database Foundation: completed and formally
   owner-accepted on 2026-12-06 for the approved D1 development scope only
   (**D1 ACCEPTED — PHASE 2 D1 CLOSED WITH DOCUMENTED EVIDENCE LIMITATIONS**).
-  Any remaining independent Phase 2 deliverable retains its own approval gate
+  Any genuinely remaining independent Phase 2 deliverable retains its own
+  approval gate; whether any independent Phase 2 deliverable remains outside D1
+  requires owner clarification
 - D1 acceptance boundaries: D1 acceptance does not authorize Phase 3, tenant
   provisioning, authentication, RBAC, Developer Console, WebAuthn implementation,
   Attendance, or future modules
 - Production readiness: not approved
-- Phase 3 and later work: not started and remain separately gated
+- Phase 3 and later work: not started and not authorized (separately gated)
 
 Architecture acceptance and explicit implementation authorization remain
 separate milestones. No roadmap status authorizes implementation.

@@ -18,13 +18,19 @@ implementation. Historical completion reports retain their original status.
 - Developer WebAuthn Passkey policy: owner-approved.
 - Central vs Tenant authentication, guard, provider, route, middleware, session
   and token boundaries: owner-approved architecture.
-- MySQL users and privileges: deferred until a separate least-privilege plan
-  is approved.
+- MySQL users and privileges: bounded, local, D1-specific grant operations for
+  `orgsphere_d1_migration@localhost` and `orgsphere_d1_runtime@localhost` were
+  explicitly authorized for D1 only (historical grant verification remains
+  **Previously reported** where raw output is unavailable); tenant provisioning
+  credentials, additional MySQL accounts, production accounts/grants, global
+  privileges, and other database-server operations remain separately gated (D1
+  authorization is not blanket MySQL administration authorization).
 - Phase 2 D1 Central Platform Database Foundation: completed and owner-accepted
-  2026-12-06 for the approved D1 development scope only. This does not declare
-  all Phase 2 deliverables complete.
+  2026-12-06 for the approved D1 development scope only. Any genuinely remaining
+  independent Phase 2 deliverables are separately gated; whether any remain
+  outside D1 requires owner clarification.
 - Production readiness: not approved.
-- Phase 3: not started; awaiting separate owner authorization.
+- Phase 3: not started and not authorized; awaiting separate owner authorization.
 - Future modules: deferred and not authorized.
 
 ## Phase 1.1 - Architecture reconciliation
@@ -63,7 +69,8 @@ implementation. Historical completion reports retain their original status.
 
 - D1 status: Completed and owner-accepted 2026-12-06 for the approved
   development scope only; D1 evidence limitations remain documented.
-- Phase status: Do not infer completion of independent Phase 2 deliverables.
+- Phase status: Any genuinely remaining independent Phase 2 deliverables are
+  separately gated; whether any remain outside D1 requires owner clarification.
 - Production readiness: Not approved.
 - Objective: Design and implement central platform persistence.
 - Prerequisites: owner-approved architecture baseline, a separately approved

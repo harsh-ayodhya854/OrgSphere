@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware\Central;
 
+use App\Http\Controllers\Central\CentralRecoveryController;
 use App\Models\Central\PlatformUser;
 use App\Services\Central\PlatformAuditLogger;
 use Closure;
@@ -30,6 +31,19 @@ class RequireDeveloperIdentity
             );
 
             return response()->json(['message' => 'Forbidden.'], 403);
+        }
+
+        if ($request->hasSession() && $request->session()->get(CentralRecoveryController::SESSION_RECOVERY_ONLY, false) === true) {
+            $this->auditLogger->record(
+                action: 'central.authorization.denied',
+                result: 'failure',
+                actorReference: (string) $user->getAuthIdentifier(),
+                actorType: 'platform_user',
+                reasonCode: 'recovery_session_restricted',
+                metadata: ['path' => $request->path()],
+            );
+
+            return response()->json(['message' => 'Passkey verification required after recovery.'], 403);
         }
 
         return $next($request);

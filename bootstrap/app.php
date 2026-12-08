@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\Central\EnsureActivePlatformUser;
 use App\Http\Middleware\Central\EnsureCentralSessionCookie;
+use App\Http\Middleware\Central\RequireCentralReverification;
 use App\Http\Middleware\Central\RequireDeveloperIdentity;
 use App\Http\Middleware\Central\RequirePlatformCapability;
 use App\Http\Middleware\Central\RequireSuperAdmin;
@@ -44,6 +45,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'central.super_admin' => RequireSuperAdmin::class,
             'central.capability' => RequirePlatformCapability::class,
             'central.developer' => RequireDeveloperIdentity::class,
+            'central.reverified' => RequireCentralReverification::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

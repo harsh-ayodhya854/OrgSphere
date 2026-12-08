@@ -46,6 +46,11 @@ class PlatformUser extends CentralModel implements AuthenticatableContract
         return $this->hasOne(PlatformDeveloperIdentity::class, 'platform_user_id');
     }
 
+    public function webauthnCredentials(): HasMany
+    {
+        return $this->hasMany(PlatformWebauthnCredential::class, 'platform_user_id');
+    }
+
     public function isActive(): bool
     {
         return $this->status === 'active';

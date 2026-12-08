@@ -21,7 +21,10 @@ class EnsureCentralSessionCookie
         ]);
 
         if (app()->resolved('session')) {
-            app('session')->forgetDrivers();
+            $manager = app('session');
+            if ($manager->driver()->getName() !== $cookieName) {
+                $manager->forgetDrivers();
+            }
         }
 
         return $next($request);
